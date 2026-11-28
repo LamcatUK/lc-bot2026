@@ -64,7 +64,7 @@ function lc_bot2026_link( $text, $url, $class = 'btn' ) {
  * @return string
  */
 function lc_bot2026_surface( $value, $default = 'surface' ) {
-	return in_array( $value, array( 'surface', 'tint', 'soft', 'brand' ), true ) ? $value : $default;
+	return in_array( $value, array( 'surface', 'tint', 'soft', 'sand', 'brand' ), true ) ? $value : $default;
 }
 
 /**

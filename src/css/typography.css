@@ -98,8 +98,9 @@ a {
 [data-surface="surface"] { --surface-bg: var(--col-surface); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="tint"] { --surface-bg: var(--col-tint); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="soft"] { --surface-bg: var(--col-wash-soft); background: var(--surface-bg); color: var(--col-ink); }
+[data-surface="sand"] { --surface-bg: var(--col-sand); background: var(--surface-bg); color: var(--col-ink); }
 /* Headings on the light surfaces take the deep green of the header and footer, the body copy stays ink */
-:where([data-surface="surface"], [data-surface="tint"], [data-surface="soft"]) h2 { color: var(--col-deep); }
+:where([data-surface="surface"], [data-surface="tint"], [data-surface="soft"], [data-surface="sand"]) h2 { color: var(--col-deep); }
 [data-surface="brand"] { --surface-bg: var(--col-brand); background: var(--surface-bg); color: var(--col-white); --edge-colour: var(--col-surface); }
 
 /* Brush edge on the TOP of any block: the block paints its own colour up over

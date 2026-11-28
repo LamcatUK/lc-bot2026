@@ -33,6 +33,7 @@
   --col-navy-300: #9fb9d6;
   --col-navy-100: #dde8f3;
   --col-sky: #f4f7fb;
+  --col-sand: #f3eee3; /* warm light neutral, for a panel that needs to stand apart from the green-grey page */
   --col-pink-700: #b0178f;
   --col-pink-500: #fd78e1;
   --col-pink-300: #fdc1f1;
@@ -125,6 +126,7 @@ body.theme-fitness {
   --col-ink: var(--col-navy-900);
   --col-brand: var(--col-navy-700);
   --col-deep: var(--col-navy-900);
+  --col-sand: #eceff6;
   --col-brand-mid: var(--col-navy-500);
   --col-brand-line: var(--col-navy-300);
   --col-tint: var(--col-navy-100);

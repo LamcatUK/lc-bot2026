@@ -451,6 +451,11 @@ body.theme-fitness .cta-band__media::after {
 	}
 }
 
+/* On sand the month panels go white, so they read as cards on the warm ground */
+.hikes-list[data-surface="sand"] .hikes-list__month {
+	background: var(--col-white);
+}
+
 .hikes-list__list {
 	margin: 0;
 	padding: 0;

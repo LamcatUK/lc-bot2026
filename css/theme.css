@@ -33,6 +33,7 @@
   --col-navy-300: #9fb9d6;
   --col-navy-100: #dde8f3;
   --col-sky: #f4f7fb;
+  --col-sand: #f3eee3; /* warm light neutral, for a panel that needs to stand apart from the green-grey page */
   --col-pink-700: #b0178f;
   --col-pink-500: #fd78e1;
   --col-pink-300: #fdc1f1;
@@ -125,6 +126,7 @@ body.theme-fitness {
   --col-ink: var(--col-navy-900);
   --col-brand: var(--col-navy-700);
   --col-deep: var(--col-navy-900);
+  --col-sand: #eceff6;
   --col-brand-mid: var(--col-navy-500);
   --col-brand-line: var(--col-navy-300);
   --col-tint: var(--col-navy-100);
@@ -341,8 +343,9 @@ a {
 [data-surface="surface"] { --surface-bg: var(--col-surface); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="tint"] { --surface-bg: var(--col-tint); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="soft"] { --surface-bg: var(--col-wash-soft); background: var(--surface-bg); color: var(--col-ink); }
+[data-surface="sand"] { --surface-bg: var(--col-sand); background: var(--surface-bg); color: var(--col-ink); }
 /* Headings on the light surfaces take the deep green of the header and footer, the body copy stays ink */
-:where([data-surface="surface"], [data-surface="tint"], [data-surface="soft"]) h2 { color: var(--col-deep); }
+:where([data-surface="surface"], [data-surface="tint"], [data-surface="soft"], [data-surface="sand"]) h2 { color: var(--col-deep); }
 [data-surface="brand"] { --surface-bg: var(--col-brand); background: var(--surface-bg); color: var(--col-white); --edge-colour: var(--col-surface); }
 
 /* Brush edge on the TOP of any block: the block paints its own colour up over
@@ -1389,6 +1392,7 @@ html.lenis body {
 .fw-col-navy-300 { font-weight: #9fb9d6; }
 .fw-col-navy-100 { font-weight: #dde8f3; }
 .fw-col-sky { font-weight: #f4f7fb; }
+.fw-col-sand { font-weight: #f3eee3; }
 .fw-col-pink-700 { font-weight: #b0178f; }
 .fw-col-pink-500 { font-weight: #fd78e1; }
 .fw-col-pink-300 { font-weight: #fdc1f1; }
@@ -2831,6 +2835,11 @@ body.theme-fitness .cta-band__media::after {
 		font-weight: var(--fw-700);
 		letter-spacing: 0;
 	}
+
+/* On sand the month panels go white, so they read as cards on the warm ground */
+.hikes-list[data-surface="sand"] .hikes-list__month {
+	background: var(--col-white);
+}
 
 .hikes-list__list {
 	margin: 0;
