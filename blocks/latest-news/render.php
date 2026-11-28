@@ -43,7 +43,7 @@ if ( $show_filter ) {
 	$counts  = array();
 	foreach ( $all_ids as $pid ) {
 		foreach ( get_the_category( $pid ) as $t ) {
-			if ( ! in_array( $t->slug, array( 'hiking', 'fitness' ), true ) ) {
+			if ( ! in_array( $t->slug, lc_bot2026_non_topic_slugs(), true ) ) {
 				$counts[ $t->slug ] = array( 'name' => $t->name, 'n' => ( $counts[ $t->slug ]['n'] ?? 0 ) + 1 );
 			}
 		}
@@ -88,7 +88,7 @@ if ( $show_filter ) {
 				$card_term = $show_term ? lc_bot2026_card_term( get_the_ID() ) : null;
 				$minutes   = estimate_reading_time_in_minutes( get_the_content() );
 				?>
-				<article class="latest-news__card" data-topics="<?php echo esc_attr( implode( ' ', wp_list_pluck( array_filter( get_the_category(), static function ( $t ) { return ! in_array( $t->slug, array( 'hiking', 'fitness' ), true ); } ), 'slug' ) ) ); ?>">
+				<article class="latest-news__card" data-topics="<?php echo esc_attr( implode( ' ', wp_list_pluck( array_filter( get_the_category(), static function ( $t ) { return ! in_array( $t->slug, lc_bot2026_non_topic_slugs(), true ); } ), 'slug' ) ) ); ?>">
 					<div class="latest-news__figure">
 						<div class="latest-news__media" aria-hidden="true">
 							<?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy', 'alt' => '' ) ); } ?>

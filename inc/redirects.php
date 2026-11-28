@@ -33,6 +33,7 @@ function lc_bot2026_redirect_rules() {
 			'/in-sync-with-nature'       => '/nature-connected/',
 			'/giving-back-to-nature'     => '/nature-connected/',
 			'/blogs'                     => '/hiking-tips/blogs-news/',
+			'/hiking-tips'               => '/hiking-tips/hiking-guides/',
 			'/fitness-classes'           => '/fitness/classes/',
 			'/schedule'                  => '/fitness/',
 			'/book/fitness-packages'     => '/fitness/classes/',

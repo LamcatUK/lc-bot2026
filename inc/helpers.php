@@ -93,6 +93,16 @@ function lc_bot2026_fitness_body_class( $classes ) {
 add_filter( 'body_class', 'lc_bot2026_fitness_body_class' );
 
 /**
+ * Category slugs that are never shown to visitors as a topic: the two site terms,
+ * and Hiking guides, which only groups the self-guided walks for the Hikes page.
+ *
+ * @return string[]
+ */
+function lc_bot2026_non_topic_slugs() {
+	return array( 'hiking', 'fitness', 'hiking-guides' );
+}
+
+/**
  * The site term (hiking or fitness) a post belongs to. Hiking wins when a
  * post has both, since the hiking site is the main one.
  *
@@ -135,7 +145,7 @@ add_filter( 'body_class', 'lc_bot2026_fitness_post_body_class' );
  */
 function lc_bot2026_card_term( $post_id ) {
 	foreach ( get_the_category( $post_id ) as $t ) {
-		if ( ! in_array( $t->slug, array( 'hiking', 'fitness' ), true ) ) {
+		if ( ! in_array( $t->slug, lc_bot2026_non_topic_slugs(), true ) ) {
 			return $t;
 		}
 	}

@@ -16,9 +16,10 @@ defined( 'ABSPATH' ) || exit;
  *
  * @param string[] $categories Product category slugs. Empty = all hikes.
  * @param int      $limit      How many; 0 = all.
+ * @param bool     $past       True for hikes before today instead, most recent first.
  * @return WC_Product[]
  */
-function lc_bot2026_upcoming_hikes( $categories = array(), $limit = 0 ) {
+function lc_bot2026_upcoming_hikes( $categories = array(), $limit = 0, $past = false ) {
 	if ( ! function_exists( 'wc_get_product' ) ) {
 		return array();
 	}
@@ -29,12 +30,12 @@ function lc_bot2026_upcoming_hikes( $categories = array(), $limit = 0 ) {
 		'fields'         => 'ids',
 		'meta_key'       => 'WooCommerceEventsDateTimestamp', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small fixed query.
 		'orderby'        => 'meta_value_num',
-		'order'          => 'ASC',
+		'order'          => $past ? 'DESC' : 'ASC',
 		'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 			array(
 				'key'     => 'WooCommerceEventsDateTimestamp',
 				'value'   => strtotime( 'today', current_time( 'timestamp' ) ), // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- compared with a site-local timestamp saved by FooEvents.
-				'compare' => '>=',
+				'compare' => $past ? '<' : '>=',
 				'type'    => 'NUMERIC',
 			),
 		),

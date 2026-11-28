@@ -33,14 +33,15 @@ $surface = lc_bot2026_surface( $attributes['surface'] ?? 'surface' );
 				<?php
 				$url  = ! empty( $p['url'] ) ? esc_url( $p['url'] ) : '';
 				$logo = ! empty( $p['logo'] ) ? (int) $p['logo'] : 0;
+				$own  = $url && wp_parse_url( $url, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST ); // a link to this site opens in the same tab.
 				?>
 				<li class="collaborators__item">
-					<div class="collaborators__disc">
+					<div class="collaborators__logo">
 						<?php lc_bot2026_image( $logo, '', $p['name'] . ' logo', 'medium', 'lazy' ); ?>
 					</div>
 					<h3>
 						<?php if ( $url ) { ?>
-							<a class="collaborators__link" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $p['name'] ); ?><span class="visually-hidden"> (opens in a new tab)</span></a>
+							<a class="collaborators__link" href="<?php echo esc_url( $url ); ?>"<?php echo $own ? '' : ' target="_blank" rel="noopener"'; ?>><?php echo esc_html( $p['name'] ); ?><?php echo $own ? '' : '<span class="visually-hidden"> (opens in a new tab)</span>'; ?></a>
 						<?php } else { ?>
 							<?php echo esc_html( $p['name'] ); ?>
 						<?php } ?>
@@ -50,7 +51,7 @@ $surface = lc_bot2026_surface( $attributes['surface'] ?? 'surface' );
 					<?php } ?>
 					<?php if ( $url ) { ?>
 						<span class="collaborators__visit" aria-hidden="true">
-							<?php echo esc_html( preg_replace( '#^www\.#', '', (string) wp_parse_url( $url, PHP_URL_HOST ) ) ); ?>
+							<?php echo esc_html( $own ? 'Find out more' : preg_replace( '#^www\.#', '', (string) wp_parse_url( $url, PHP_URL_HOST ) ) ); ?>
 							<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10 10 4M5 4h5v5"/></svg>
 						</span>
 					<?php } ?>

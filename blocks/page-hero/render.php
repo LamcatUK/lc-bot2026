@@ -19,7 +19,7 @@ $classes   = 'page-hero section' . ( ! empty( $attributes['brushEdge'] ) ? ' bru
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => $classes, 'data-surface' => 'brand' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php if ( $has_image ) { ?>
-		<div class="page-hero__media" aria-hidden="true"><?php lc_bot2026_image( $image_id, $image_url, '', 'full', 'eager' ); ?></div>
+		<div class="page-hero__media" aria-hidden="true" style="--focal-y: <?php echo (int) ( $attributes['focalY'] ?? 50 ); ?>%"><?php lc_bot2026_image( $image_id, $image_url, '', 'full', 'eager' ); ?></div>
 	<?php } ?>
 	<div class="container page-hero__inner">
 		<?php $crumbs = lc_bot2026_breadcrumbs(); ?>

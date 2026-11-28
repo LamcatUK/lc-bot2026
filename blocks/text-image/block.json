@@ -18,7 +18,6 @@
 		"imageSide": { "type": "string", "default": "right" },
 		"videoUrl": { "type": "string", "default": "" },
 		"imageRatio": { "type": "string", "default": "original" },
-		"brushMask": { "type": "boolean", "default": true },
 		"surface": { "type": "string", "default": "surface" },
 		"ctaText": { "type": "string", "default": "" },
 		"ctaUrl": { "type": "string", "default": "" }

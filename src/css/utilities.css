@@ -28,6 +28,7 @@
 .fw-col-forest-300 { font-weight: #9db5ae; }
 .fw-col-forest-200 { font-weight: #c3d4ce; }
 .fw-col-forest-100 { font-weight: #e3ece8; }
+.fw-col-olive-900 { font-weight: #353e09; }
 .fw-col-mist { font-weight: #f3f7f4; }
 .fw-col-lime-700 { font-weight: #6b7d0e; }
 .fw-col-lime-500 { font-weight: #b3cc1c; }
@@ -46,6 +47,7 @@
 .fw-col-pink-100 { font-weight: #fee6fa; }
 .fw-col-ink { font-weight: var(--col-forest-900); }
 .fw-col-brand { font-weight: var(--col-forest-700); }
+.fw-col-deep { font-weight: var(--col-olive-900); }
 .fw-col-brand-mid { font-weight: var(--col-forest-500); }
 .fw-col-brand-line { font-weight: var(--col-forest-300); }
 .fw-col-tint { font-weight: var(--col-forest-100); }

@@ -11,13 +11,19 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding-block: var(--space-2);
+	padding-block: var(--space-3);
 }
 
 #masthead {
 	position: sticky;
 	top: 0;
 	z-index: 30;
+}
+
+/* The bar sits in the deep green; the other dark sections keep the brand green */
+#masthead[data-surface="brand"] {
+	--surface-bg: var(--col-deep);
+	background-color: var(--col-deep);
 }
 
 /* A brush edge under the bar, mirrored left to right so it never lines up with
@@ -28,7 +34,7 @@
 	position: absolute;
 	inset: 75% 0 auto;
 	height: clamp(22px, 3vw, 40px);
-	background: var(--col-brand);
+	background: var(--col-deep);
 	transform: scaleX(-1);
 	-webkit-mask: url("../img/brush/brush-edge.svg?v=8") center top / 100% 100% no-repeat;
 	mask: url("../img/brush/brush-edge.svg?v=8") center top / 100% 100% no-repeat;
@@ -83,7 +89,7 @@
 	top: 100%;
 	left: 0;
 	right: 0;
-	background-color: var(--col-brand);
+	background-color: var(--col-deep);
 	border-top: 1px solid var(--col-brand-mid);
 	box-shadow: var(--shadow-lg);
 	padding: var(--space-3);
@@ -105,7 +111,7 @@
 	display: block;
 	text-decoration: none;
 	color: var(--col-white);
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-400);
 	padding: var(--space-2) var(--space-2);
 	border-radius: var(--radius-sm);
 
@@ -191,7 +197,7 @@
 		min-width: 14rem;
 		margin: 0;
 		padding: var(--space-2);
-		background-color: var(--col-brand);
+		background-color: var(--col-deep);
 		border: 1px solid var(--col-brand-mid);
 		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow-lg);

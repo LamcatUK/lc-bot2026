@@ -5,7 +5,7 @@
 	"title": "Upcoming Hikes",
 	"category": "lc-bot2026",
 	"icon": "calendar-alt",
-	"description": "Upcoming hikes booked with FooEvents, soonest first, grouped by month. Optionally one category.",
+	"description": "Upcoming hikes booked with FooEvents, soonest first, grouped by month. Optionally one category, and a short list of previous hikes underneath.",
 	"attributes": {
 		"brushTop": { "type": "boolean", "default": false },
 		"spaceTop": { "type": "string", "default": "normal" },
@@ -16,7 +16,9 @@
 		"seeAllText": { "type": "string", "default": "" },
 		"seeAllUrl": { "type": "string", "default": "" },
 		"surface": { "type": "string", "default": "surface" },
-		"showImages": { "type": "boolean", "default": true }
+		"showImages": { "type": "boolean", "default": true },
+		"showPast": { "type": "boolean", "default": false },
+		"pastCount": { "type": "number", "default": 6 }
 	},
 	"supports": { "anchor": true, "className": true, "align": false },
 	"editorScript": "file:./build/index.js",

@@ -27,6 +27,15 @@
 	&[data-ratio="portrait"] {
 		aspect-ratio: 3 / 4;
 	}
+
+	/* Logos and artwork: show the whole image at its own size, never crop or upscale it */
+	&[data-ratio="contain"] img {
+		width: auto;
+		height: auto;
+		max-width: min(100%, 26rem);
+		margin-inline: auto;
+		object-fit: contain;
+	}
 }
 @media (min-width: 800px) {
 	.text-image__grid {
@@ -45,7 +54,7 @@
 	width: 100%;
 	aspect-ratio: var(--video-aspect, 16 / 9);
 	border: 0;
-	border-radius: var(--radius-lg);
+	border-radius: 0;
 }
 
 .video-facade {
@@ -102,12 +111,6 @@
 	outline-offset: 4px;
 }
 
-/* With the brush edge on, the mask does the shaping */
-.text-image__media--video.brush-photo .video-facade {
-	border-radius: 0;
-	box-shadow: none;
-}
-
 /* One shared <dialog> sized to the viewport, the close button above its top right corner. */
 .video-modal {
 	width: min(90vw, 70rem, calc(80vh * 16 / 9));
@@ -124,7 +127,7 @@
 
 .video-modal__inner {
 	aspect-ratio: 16 / 9;
-	border-radius: var(--radius-lg);
+	border-radius: 0;
 	overflow: hidden;
 }
 

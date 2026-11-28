@@ -15,14 +15,12 @@
 		outline-offset: 4px;
 	}
 }
-/* The mask sits on an inner frame so the focus outline on the link isn't clipped. */
+/* Square-edged photo on an inner frame, so the focus outline on the link isn't clipped. */
 .tile-links__frame {
 	position: relative;
 	display: block;
 	aspect-ratio: 3 / 2;
 	overflow: hidden;
-	-webkit-mask: var(--tile-mask) center / 100% 100% no-repeat;
-	mask: var(--tile-mask) center / 100% 100% no-repeat;
 
 	& img {
 		width: 100%;
@@ -38,10 +36,6 @@
 		background: linear-gradient(180deg, transparent 40%, rgb(31 40 39 / 0.85));
 	}
 }
-/* Three slightly different edges, repeating, so neighbours don't look stamped */
-.tile-links__tile:nth-child(3n + 1) { --tile-mask: url("../img/brush/brush-tile-1.svg?v=2"); }
-.tile-links__tile:nth-child(3n + 2) { --tile-mask: url("../img/brush/brush-tile-2.svg?v=2"); }
-.tile-links__tile:nth-child(3n) { --tile-mask: url("../img/brush/brush-tile-3.svg?v=2"); }
 .tile-links__title {
 	position: absolute;
 	z-index: 1;

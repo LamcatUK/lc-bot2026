@@ -19,6 +19,7 @@
   --col-forest-300: #9db5ae;
   --col-forest-200: #c3d4ce;
   --col-forest-100: #e3ece8;
+  --col-olive-900: #353e09; /* sampled from Simone's darker-green header mock-up */
   --col-mist: #f3f7f4;
   --col-lime-700: #6b7d0e;
   --col-lime-500: #b3cc1c;
@@ -40,6 +41,7 @@
   /* Semantic tokens: blocks use only these. */
   --col-ink: var(--col-forest-900);
   --col-brand: var(--col-forest-700);
+  --col-deep: var(--col-olive-900); /* header and footer only */
   --col-brand-mid: var(--col-forest-500);
   --col-brand-line: var(--col-forest-300);
   --col-tint: var(--col-forest-100);
@@ -122,6 +124,7 @@
 body.theme-fitness {
   --col-ink: var(--col-navy-900);
   --col-brand: var(--col-navy-700);
+  --col-deep: var(--col-navy-900);
   --col-brand-mid: var(--col-navy-500);
   --col-brand-line: var(--col-navy-300);
   --col-tint: var(--col-navy-100);

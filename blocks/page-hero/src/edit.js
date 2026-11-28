@@ -1,10 +1,10 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { TextControl, ToggleControl, Button } from '@wordpress/components';
+import { TextControl, ToggleControl, Button, RangeControl } from '@wordpress/components';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { title, pillText, intro, imageId, imageUrl, imageAlt, ctaText, ctaUrl, brushEdge } = attributes;
+	const { title, pillText, intro, imageId, imageUrl, imageAlt, ctaText, ctaUrl, brushEdge, focalY } = attributes;
 	const blockProps = useBlockProps( { className: 'container lc-bot2026-editor-block' } );
 
 	return (
@@ -36,6 +36,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				<div style={ { flex: '1 1 0' } }><TextControl label={ __( 'Button text', 'lc-bot2026' ) } value={ ctaText } onChange={ ( v ) => setAttributes( { ctaText: v } ) } /></div>
 				<div style={ { flex: '1 1 0' } }><TextControl type="url" label={ __( 'Button URL', 'lc-bot2026' ) } value={ ctaUrl } onChange={ ( v ) => setAttributes( { ctaUrl: v } ) } /></div>
 			</div>
+			<RangeControl label={ __( 'Photo position, top to bottom', 'lc-bot2026' ) } help={ __( 'The banner crops the photo. Move this to bring a lower or higher part into view.', 'lc-bot2026' ) } value={ focalY ?? 50 } min={ 0 } max={ 100 } onChange={ ( v ) => setAttributes( { focalY: v } ) } />
 			<ToggleControl label={ __( 'Brush edge at the bottom', 'lc-bot2026' ) } checked={ !! brushEdge } onChange={ ( v ) => setAttributes( { brushEdge: v } ) } />
 		</EditorBlockShell>
 	);

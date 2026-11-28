@@ -4,7 +4,7 @@ import { TextControl, SelectControl, ToggleControl, Button } from '@wordpress/co
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { title, content, imageId, imageUrl, imageAlt, imageSide, videoUrl, imageRatio, brushMask, surface, ctaText, ctaUrl } = attributes;
+	const { title, content, imageId, imageUrl, imageAlt, imageSide, videoUrl, imageRatio, surface, ctaText, ctaUrl } = attributes;
 	const { brushTop, spaceTop, spaceBottom } = attributes;
 	const blockProps = useBlockProps( { className: 'container lc-bot2026-editor-block' } );
 
@@ -37,8 +37,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Image side', 'lc-bot2026' ) } value={ imageSide } options={ [ { value: 'right', label: 'Right' }, { value: 'left', label: 'Left' } ] } onChange={ ( v ) => setAttributes( { imageSide: v } ) } /></div>
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [{"value":"surface","label":"Page (light)"},{"value":"tint","label":"Tint"},{"value":"soft","label":"Soft accent"},{"value":"brand","label":"Brand (dark)"}] } onChange={ ( v ) => setAttributes( { surface: v } ) } /></div>
 			</div>
-			<SelectControl label={ __( 'Photo shape', 'lc-bot2026' ) } help={ __( 'Original shows the whole photo. The others crop to fit.', 'lc-bot2026' ) } value={ imageRatio } options={ [ { value: 'original', label: __( 'Original (no crop)', 'lc-bot2026' ) }, { value: 'landscape', label: __( 'Landscape (3:2)', 'lc-bot2026' ) }, { value: 'widescreen', label: __( 'Widescreen (16:9)', 'lc-bot2026' ) }, { value: 'square', label: __( 'Square (1:1)', 'lc-bot2026' ) }, { value: 'portrait', label: __( 'Portrait (3:4)', 'lc-bot2026' ) } ] } onChange={ ( v ) => setAttributes( { imageRatio: v } ) } />
-			<ToggleControl label={ __( 'Brush edge on the photo', 'lc-bot2026' ) } checked={ !! brushMask } onChange={ ( v ) => setAttributes( { brushMask: v } ) } />
+			<SelectControl label={ __( 'Photo shape', 'lc-bot2026' ) } help={ __( 'Original shows the whole photo. The others crop to fit.', 'lc-bot2026' ) } value={ imageRatio } options={ [ { value: 'original', label: __( 'Original (no crop)', 'lc-bot2026' ) }, { value: 'landscape', label: __( 'Landscape (3:2)', 'lc-bot2026' ) }, { value: 'widescreen', label: __( 'Widescreen (16:9)', 'lc-bot2026' ) }, { value: 'square', label: __( 'Square (1:1)', 'lc-bot2026' ) }, { value: 'portrait', label: __( 'Portrait (3:4)', 'lc-bot2026' ) }, { value: 'contain', label: __( 'Fit inside (logos, no mask)', 'lc-bot2026' ) } ] } onChange={ ( v ) => setAttributes( { imageRatio: v } ) } />
 			<div style={ { display: 'flex', gap: '12px' } }>
 				<div style={ { flex: '1 1 0' } }><TextControl label={ __( 'Button text', 'lc-bot2026' ) } value={ ctaText } onChange={ ( v ) => setAttributes( { ctaText: v } ) } /></div>
 				<div style={ { flex: '1 1 0' } }><TextControl type="url" label={ __( 'Button URL', 'lc-bot2026' ) } value={ ctaUrl } onChange={ ( v ) => setAttributes( { ctaUrl: v } ) } /></div>

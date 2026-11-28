@@ -44,7 +44,7 @@ foreach ( $hikes as $product ) {
 								<span class="hikes-list__mon"><?php echo esc_html( wp_date( 'M', $facts['ts'] ) ); ?></span>
 							</div>
 							<?php if ( $images ) { ?>
-								<div class="hikes-list__thumb brush-photo" aria-hidden="true">
+								<div class="hikes-list__thumb" aria-hidden="true">
 									<?php
 									$thumb_id = (int) get_post_thumbnail_id( $product->get_id() );
 									if ( $thumb_id ) {
@@ -57,20 +57,52 @@ foreach ( $hikes as $product ) {
 								<h4><a class="hikes-list__link" href="<?php echo esc_url( get_permalink( $product->get_id() ) ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h4>
 								<p class="hikes-list__meta">
 									<span class="visually-hidden"><?php echo esc_html( $facts['date'] ); ?>. </span>
-									<?php echo esc_html( implode( ' · ', array_filter( array( $facts['time'], $facts['location'] ) ) ) ); ?>
+									<?php
+									$bits = array_filter(
+										array(
+											esc_html( $facts['time'] ),
+											'<span class="hikes-list__price">' . wp_kses_post( $product->get_price_html() ) . '</span>',
+											esc_html( $facts['location'] ),
+										)
+									);
+									echo wp_kses_post( implode( ' · ', $bits ) );
+									?>
 								</p>
 								<?php if ( $product->get_short_description() ) { ?>
 									<div class="hikes-list__desc"><?php echo wp_kses_post( wp_trim_words( wp_strip_all_tags( $product->get_short_description() ), 24 ) ); ?></div>
 								<?php } ?>
 							</div>
-							<div class="hikes-list__side">
-								<span class="hikes-list__price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
-								<?php if ( 'sold-out' === $facts['status'] ) { ?>
-									<span class="hikes-list__tag hikes-list__tag--sold">Sold out</span>
-								<?php } elseif ( 'nearly-full' === $facts['status'] ) { ?>
-									<span class="hikes-list__tag"><?php echo esc_html( 'Only ' . $facts['left'] . ' left' ); ?></span>
-								<?php } ?>
-							</div>
+							<?php if ( 'sold-out' === $facts['status'] || 'nearly-full' === $facts['status'] ) { ?>
+								<div class="hikes-list__side">
+									<?php if ( 'sold-out' === $facts['status'] ) { ?>
+										<span class="hikes-list__tag hikes-list__tag--sold">Sold out</span>
+									<?php } else { ?>
+										<span class="hikes-list__tag"><?php echo esc_html( 'Only ' . $facts['left'] . ' left' ); ?></span>
+									<?php } ?>
+								</div>
+							<?php } ?>
+						</li>
+					<?php } ?>
+				</ul>
+			</div>
+		<?php } ?>
+		<?php
+		$previous = ! empty( $attributes['showPast'] ) ? lc_bot2026_upcoming_hikes( $category ? array( $category ) : array(), max( 1, (int) ( $attributes['pastCount'] ?? 6 ) ), true ) : array();
+		if ( $previous ) {
+			?>
+			<div class="hikes-list__past">
+				<h3>Previous hikes</h3>
+				<ul>
+					<?php
+					foreach ( $previous as $product ) {
+						$facts = lc_bot2026_hike_facts( $product );
+						if ( ! $facts['ts'] ) {
+							continue;
+						}
+						?>
+						<li>
+							<span class="hikes-list__past-date"><?php echo esc_html( wp_date( 'j M Y', $facts['ts'] ) ); ?></span>
+							<span class="hikes-list__past-name"><?php echo esc_html( $product->get_name() ); ?></span>
 						</li>
 					<?php } ?>
 				</ul>

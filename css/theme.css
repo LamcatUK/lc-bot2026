@@ -19,6 +19,7 @@
   --col-forest-300: #9db5ae;
   --col-forest-200: #c3d4ce;
   --col-forest-100: #e3ece8;
+  --col-olive-900: #353e09; /* sampled from Simone's darker-green header mock-up */
   --col-mist: #f3f7f4;
   --col-lime-700: #6b7d0e;
   --col-lime-500: #b3cc1c;
@@ -40,6 +41,7 @@
   /* Semantic tokens: blocks use only these. */
   --col-ink: var(--col-forest-900);
   --col-brand: var(--col-forest-700);
+  --col-deep: var(--col-olive-900); /* header and footer only */
   --col-brand-mid: var(--col-forest-500);
   --col-brand-line: var(--col-forest-300);
   --col-tint: var(--col-forest-100);
@@ -122,6 +124,7 @@
 body.theme-fitness {
   --col-ink: var(--col-navy-900);
   --col-brand: var(--col-navy-700);
+  --col-deep: var(--col-navy-900);
   --col-brand-mid: var(--col-navy-500);
   --col-brand-line: var(--col-navy-300);
   --col-tint: var(--col-navy-100);
@@ -250,9 +253,10 @@ ol {
 }
 @font-face {
 	font-family: "Montserrat";
-	font-weight: 700;
+	/* One semibold file serves 600 and 700, so bold text is lighter than the standard bold */
+	font-weight: 600 700;
 	font-display: swap;
-	src: url("../fonts/montserrat-700.woff2") format("woff2");
+	src: url("../fonts/montserrat-600.woff2") format("woff2");
 }
 @font-face {
 	font-family: "Lemonado";
@@ -297,11 +301,6 @@ a {
 	text-decoration-thickness: 0.08em;
 }
 
-/* Brush image mask. Placeholder shape, swap the SVG in img/brush/ later. */
-.brush-photo {
-	mask: url("../img/brush/brush-photo.svg") center / 100% 100% no-repeat;
-}
-
 /* Brush section edge: add to a dark section, it paints the next surface over the bottom. */
 .brush-edge {
 	position: relative;
@@ -342,6 +341,8 @@ a {
 [data-surface="surface"] { --surface-bg: var(--col-surface); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="tint"] { --surface-bg: var(--col-tint); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="soft"] { --surface-bg: var(--col-wash-soft); background: var(--surface-bg); color: var(--col-ink); }
+/* Headings on the light surfaces take the deep green of the header and footer, the body copy stays ink */
+:where([data-surface="surface"], [data-surface="tint"], [data-surface="soft"]) h2 { color: var(--col-deep); }
 [data-surface="brand"] { --surface-bg: var(--col-brand); background: var(--surface-bg); color: var(--col-white); --edge-colour: var(--col-surface); }
 
 /* Brush edge on the TOP of any block: the block paints its own colour up over
@@ -617,13 +618,19 @@ main table:not(.shop_table):not(.woocommerce-table) {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding-block: var(--space-2);
+	padding-block: var(--space-3);
 }
 
 #masthead {
 	position: sticky;
 	top: 0;
 	z-index: 30;
+}
+
+/* The bar sits in the deep green; the other dark sections keep the brand green */
+#masthead[data-surface="brand"] {
+	--surface-bg: var(--col-deep);
+	background-color: var(--col-deep);
 }
 
 /* A brush edge under the bar, mirrored left to right so it never lines up with
@@ -634,7 +641,7 @@ main table:not(.shop_table):not(.woocommerce-table) {
 	position: absolute;
 	inset: 75% 0 auto;
 	height: clamp(22px, 3vw, 40px);
-	background: var(--col-brand);
+	background: var(--col-deep);
 	transform: scaleX(-1);
 	mask: url("../img/brush/brush-edge.svg?v=8") center top / 100% 100% no-repeat;
 	pointer-events: none;
@@ -687,7 +694,7 @@ main table:not(.shop_table):not(.woocommerce-table) {
 	top: 100%;
 	left: 0;
 	right: 0;
-	background-color: var(--col-brand);
+	background-color: var(--col-deep);
 	border-top: 1px solid var(--col-brand-mid);
 	box-shadow: var(--shadow-lg);
 	padding: var(--space-3);
@@ -709,7 +716,7 @@ main table:not(.shop_table):not(.woocommerce-table) {
 	display: block;
 	text-decoration: none;
 	color: var(--col-white);
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-400);
 	padding: var(--space-2) var(--space-2);
 	border-radius: var(--radius-sm);
 }
@@ -796,7 +803,7 @@ main table:not(.shop_table):not(.woocommerce-table) {
 		min-width: 14rem;
 		margin: 0;
 		padding: var(--space-2);
-		background-color: var(--col-brand);
+		background-color: var(--col-deep);
 		border: 1px solid var(--col-brand-mid);
 		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow-lg);
@@ -865,7 +872,7 @@ main table:not(.shop_table):not(.woocommerce-table) {
 		position: absolute;
 		inset: auto 0 100%;
 		height: var(--edge-height);
-		background: var(--col-brand);
+		background: var(--col-deep);
 		transform: scaleY(-1);
 		mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% 100% no-repeat;
 		pointer-events: none;
@@ -965,6 +972,12 @@ main table:not(.shop_table):not(.woocommerce-table) {
    that section room and keep its text clear of the stroke. */
 #main > :last-child {
 	padding-bottom: calc(var(--section-pad) * 0.5 + var(--edge-overlap));
+}
+
+/* The footer sits in the deep header green, not the brand green of the other dark sections */
+#footer[data-surface="brand"] {
+	--surface-bg: var(--col-deep);
+	background-color: var(--col-deep);
 }
 /* Minimal, deliberately unopinionated form base — expected to be overridden per project. */
 
@@ -1363,6 +1376,7 @@ html.lenis body {
 .fw-col-forest-300 { font-weight: #9db5ae; }
 .fw-col-forest-200 { font-weight: #c3d4ce; }
 .fw-col-forest-100 { font-weight: #e3ece8; }
+.fw-col-olive-900 { font-weight: #353e09; }
 .fw-col-mist { font-weight: #f3f7f4; }
 .fw-col-lime-700 { font-weight: #6b7d0e; }
 .fw-col-lime-500 { font-weight: #b3cc1c; }
@@ -1381,6 +1395,7 @@ html.lenis body {
 .fw-col-pink-100 { font-weight: #fee6fa; }
 .fw-col-ink { font-weight: var(--col-forest-900); }
 .fw-col-brand { font-weight: var(--col-forest-700); }
+.fw-col-deep { font-weight: var(--col-olive-900); }
 .fw-col-brand-mid { font-weight: var(--col-forest-500); }
 .fw-col-brand-line { font-weight: var(--col-forest-300); }
 .fw-col-tint { font-weight: var(--col-forest-100); }
@@ -2393,65 +2408,50 @@ html.lenis body {
 	padding: 0;
 	list-style: none;
 }
+@media (min-width: 800px) {
+	.collaborators__list {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
 
-/* One item is one link: the title's link is stretched over the whole item */
+/* One item is one card and one link: the title's link is stretched over the whole card.
+   The logo sits in a fixed-height box and is fitted inside it, whatever its shape. */
 .collaborators__item {
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	text-align: center;
+	padding: var(--space-4);
+	background: var(--col-white);
+	border: 1px solid var(--col-brand-line);
+	transition: border-color 200ms ease;
 }
 .collaborators__item h3 {
 		margin: var(--space-4) 0 var(--space-2);
 		font-size: var(--fs-h3);
 	}
 .collaborators__item p {
-		margin: 0 auto;
-		max-width: 28ch;
+		margin: 0;
+		max-width: none;
+	}
+.collaborators__item:hover {
+		border-color: var(--col-accent-text);
 	}
 
-/* Logo on a white disc, with a brush-stroke of the wash colour behind it.
-   The disc is its own stacking context: stroke at -2, white disc at -1, logo above. */
-.collaborators__disc {
-	position: relative;
-	isolation: isolate;
-	display: grid;
-	place-items: center;
+.collaborators__logo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	flex: none;
-	width: 9.5rem;
-	aspect-ratio: 1;
-	transition: scale 250ms ease;
+	height: 9rem;
 }
-.collaborators__disc::before {
-		content: "";
-		position: absolute;
-		inset: -0.7rem -1.1rem -0.7rem -1.1rem;
-		z-index: -2;
-		background: var(--col-wash);
-		rotate: -7deg;
-		mask: url("../img/brush/brush-pill.svg?v=2") center / 100% 100% no-repeat;
-	}
-.collaborators__disc::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		border-radius: 50%;
-		background: var(--col-white);
-		box-shadow: 0 6px 18px rgb(31 40 39 / 0.16);
-	}
-.collaborators__disc img {
-		width: 72%;
-		height: 72%;
+
+.collaborators__logo img {
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: 9rem;
 		object-fit: contain;
 	}
-.collaborators__item:nth-child(even) .collaborators__disc::before {
-	rotate: 6deg;
-}
-.collaborators__item:hover .collaborators__disc {
-	scale: 1.05;
-}
 
 .collaborators__link {
 	color: inherit;
@@ -2474,7 +2474,7 @@ html.lenis body {
 	}
 .collaborators__item:has(a:focus-visible) {
 	outline: 3px solid var(--col-accent);
-	outline-offset: 8px;
+	outline-offset: 3px;
 }
 .collaborators__item:hover .collaborators__link {
 	color: var(--col-accent-text);
@@ -2495,7 +2495,7 @@ html.lenis body {
 	}
 
 @media (prefers-reduced-motion: reduce) {
-	.collaborators__disc {
+	.collaborators__item {
 		transition: none;
 	}
 }
@@ -2818,13 +2818,14 @@ body.theme-fitness .cta-band__media::after {
 }
 
 /* --- src/blocks/hikes-list.css --- */
+/* Each month is a tinted panel; the photo runs the full height of its row. */
 .hikes-list__month {
 	margin-top: var(--space-5);
+	padding: var(--space-4) var(--space-4) 0;
+	background: var(--col-tint);
 }
 .hikes-list__month > h3 {
 		margin: 0 0 var(--space-2);
-		padding-bottom: var(--space-2);
-		border-bottom: 2px solid var(--col-brand-line);
 		font-family: var(--font-family-base);
 		font-size: var(--fs-lead);
 		font-weight: var(--fw-700);
@@ -2847,7 +2848,7 @@ body.theme-fitness .cta-band__media::after {
 	align-items: start;
 	max-width: none;
 	padding-block: var(--space-4);
-	border-bottom: 1px solid var(--col-brand-line);
+	border-top: 1px solid var(--col-brand-line);
 }
 .hikes-list__item:has(a:focus-visible) {
 		outline: 3px solid var(--col-accent);
@@ -2936,6 +2937,36 @@ body.theme-fitness .cta-band__media::after {
 	color: var(--col-white);
 }
 
+/* Hikes that have already happened: plain lines, nothing to click */
+.hikes-list__past {
+	margin-top: var(--space-5);
+}
+.hikes-list__past h3 {
+		font-family: var(--font-family-base);
+		font-size: var(--fs-lead);
+		font-weight: var(--fw-700);
+		letter-spacing: 0;
+	}
+.hikes-list__past ul {
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+.hikes-list__past li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--space-3);
+		max-width: none;
+		padding-block: var(--space-1);
+		border-top: 1px solid var(--col-brand-line);
+		color: var(--col-brand-mid);
+	}
+.hikes-list__past-date {
+	flex: none;
+	min-width: 6.5rem;
+	font-weight: var(--fw-700);
+}
+
 .hikes-list__more {
 	margin-top: var(--space-5);
 }
@@ -2951,15 +2982,21 @@ body.theme-fitness .cta-band__media::after {
 		align-items: center;
 	}
 	.hikes-list--images .hikes-list__item {
-		grid-template-columns: 4.5rem 9rem 1fr auto;
+		grid-template-columns: 4.5rem 12rem 1fr auto;
 	}
 	.hikes-list--images .hikes-list__thumb {
 		display: block;
-		aspect-ratio: 4 / 3;
+		align-self: stretch;
+		position: relative;
+		min-height: 7rem;
+		margin-block: calc(var(--space-4) * -1);
 		overflow: hidden;
-	}
 
+		/* Taken out of the flow so the photo's own shape never sets the row height */
+	}
 		:is(.hikes-list--images .hikes-list__thumb) img {
+			position: absolute;
+			inset: 0;
 			display: block;
 			width: 100%;
 			height: 100%;
@@ -3310,6 +3347,7 @@ body.theme-fitness .cta-band__media::after {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		object-position: 50% var(--focal-y, 50%);
 	}
 :is(.page-hero--image .page-hero__media)::after {
 		content: "";
@@ -3423,7 +3461,7 @@ body.single-product .page-hero h1 {
 		padding-left: 1.25em;
 	}
 .post__body img {
-		border-radius: var(--radius-lg);
+		border-radius: 0;
 	}
 .post__body figure {
 		margin-inline: 0;
@@ -3686,6 +3724,14 @@ body.theme-fitness .pullquote__media::after {
 .text-image__media[data-ratio="portrait"] {
 		aspect-ratio: 3 / 4;
 	}
+/* Logos and artwork: show the whole image at its own size, never crop or upscale it */
+.text-image__media[data-ratio="contain"] img {
+		width: auto;
+		height: auto;
+		max-width: min(100%, 26rem);
+		margin-inline: auto;
+		object-fit: contain;
+	}
 @media (min-width: 800px) {
 	.text-image__grid {
 		grid-template-columns: 1fr 1fr;
@@ -3703,7 +3749,7 @@ body.theme-fitness .pullquote__media::after {
 	width: 100%;
 	aspect-ratio: var(--video-aspect, 16 / 9);
 	border: 0;
-	border-radius: var(--radius-lg);
+	border-radius: 0;
 }
 
 .video-facade {
@@ -3760,12 +3806,6 @@ body.theme-fitness .pullquote__media::after {
 	outline-offset: 4px;
 }
 
-/* With the brush edge on, the mask does the shaping */
-.text-image__media--video.brush-photo .video-facade {
-	border-radius: 0;
-	box-shadow: none;
-}
-
 /* One shared <dialog> sized to the viewport, the close button above its top right corner. */
 .video-modal {
 	width: min(90vw, 70rem, calc(80vh * 16 / 9));
@@ -3781,7 +3821,7 @@ body.theme-fitness .pullquote__media::after {
 
 .video-modal__inner {
 	aspect-ratio: 16 / 9;
-	border-radius: var(--radius-lg);
+	border-radius: 0;
 	overflow: hidden;
 }
 
@@ -3851,13 +3891,12 @@ body.theme-fitness .pullquote__media::after {
 		outline: 3px solid var(--col-accent);
 		outline-offset: 4px;
 	}
-/* The mask sits on an inner frame so the focus outline on the link isn't clipped. */
+/* Square-edged photo on an inner frame, so the focus outline on the link isn't clipped. */
 .tile-links__frame {
 	position: relative;
 	display: block;
 	aspect-ratio: 3 / 2;
 	overflow: hidden;
-	mask: var(--tile-mask) center / 100% 100% no-repeat;
 }
 .tile-links__frame img {
 		width: 100%;
@@ -3871,10 +3910,6 @@ body.theme-fitness .pullquote__media::after {
 		inset: 0;
 		background: linear-gradient(180deg, transparent 40%, rgb(31 40 39 / 0.85));
 	}
-/* Three slightly different edges, repeating, so neighbours don't look stamped */
-.tile-links__tile:nth-child(3n + 1) { --tile-mask: url("../img/brush/brush-tile-1.svg?v=2"); }
-.tile-links__tile:nth-child(3n + 2) { --tile-mask: url("../img/brush/brush-tile-2.svg?v=2"); }
-.tile-links__tile:nth-child(3n) { --tile-mask: url("../img/brush/brush-tile-3.svg?v=2"); }
 .tile-links__title {
 	position: absolute;
 	z-index: 1;

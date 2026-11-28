@@ -8,7 +8,7 @@
 		position: absolute;
 		inset: auto 0 100%;
 		height: var(--edge-height);
-		background: var(--col-brand);
+		background: var(--col-deep);
 		transform: scaleY(-1);
 		-webkit-mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% 100% no-repeat;
 		mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% 100% no-repeat;
@@ -115,4 +115,10 @@
    that section room and keep its text clear of the stroke. */
 #main > :last-child {
 	padding-bottom: calc(var(--section-pad) * 0.5 + var(--edge-overlap));
+}
+
+/* The footer sits in the deep header green, not the brand green of the other dark sections */
+#footer[data-surface="brand"] {
+	--surface-bg: var(--col-deep);
+	background-color: var(--col-deep);
 }
