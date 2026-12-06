@@ -23,7 +23,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				] }
 				emptyRow={ { question: '', answer: '' } }
 			/>
-			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: 'surface', label: 'Page (light)' }, { value: 'tint', label: 'Tint' }, { value: 'soft', label: 'Soft accent' }, { value: 'brand', label: 'Brand (dark)' } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
+			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: 'surface', label: 'Mist' }, { value: 'white', label: 'White' }, { value: 'tint', label: 'Sage' }, { value: 'sand', label: 'Sand' }, { value: 'brandmid', label: 'Juniper' }, { value: 'brand', label: 'Spruce' }, { value: 'olive', label: 'Olive' } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
 			<div style={ { display: 'flex', gap: '12px' } }>
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Space above', 'lc-bot2026' ) } value={ spaceTop || 'normal' } options={ spaceOptions } onChange={ ( v ) => setAttributes( { spaceTop: v } ) } /></div>
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Space below', 'lc-bot2026' ) } value={ spaceBottom || 'normal' } options={ spaceOptions } onChange={ ( v ) => setAttributes( { spaceBottom: v } ) } /></div>

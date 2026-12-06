@@ -18,7 +18,7 @@
   --col-forest-500: #4f6b66;
   --col-forest-300: #9db5ae;
   --col-forest-200: #c3d4ce;
-  --col-forest-100: #e3ece8;
+  --col-sage: #e1e5da;
   --col-olive-900: #353e09; /* sampled from Simone's darker-green header mock-up */
   --col-mist: #f3f7f4;
   --col-lime-700: #6b7d0e;
@@ -45,7 +45,7 @@
   --col-deep: var(--col-olive-900); /* header and footer only */
   --col-brand-mid: var(--col-forest-500);
   --col-brand-line: var(--col-forest-300);
-  --col-tint: var(--col-forest-100);
+  --col-tint: var(--col-sage);
   --col-surface: var(--col-mist);
   --col-accent: var(--col-lime-500);
   --col-accent-text: var(--col-lime-700);
@@ -342,12 +342,17 @@ a {
 
 /* Section surfaces shared by every block via data-surface */
 [data-surface="surface"] { --surface-bg: var(--col-surface); background: var(--surface-bg); color: var(--col-ink); }
+[data-surface="white"] { --surface-bg: var(--col-white); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="tint"] { --surface-bg: var(--col-tint); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="soft"] { --surface-bg: var(--col-wash-soft); background: var(--surface-bg); color: var(--col-ink); }
 [data-surface="sand"] { --surface-bg: var(--col-sand); background: var(--surface-bg); color: var(--col-ink); }
 /* Headings on the light surfaces take the deep green of the header and footer, the body copy stays ink */
-:where([data-surface="surface"], [data-surface="tint"], [data-surface="soft"], [data-surface="sand"]) h2 { color: var(--col-deep); }
+:where([data-surface="surface"], [data-surface="white"], [data-surface="tint"], [data-surface="soft"], [data-surface="sand"]) h2 { color: var(--col-deep); }
 [data-surface="brand"] { --surface-bg: var(--col-brand); background: var(--surface-bg); color: var(--col-white); --edge-colour: var(--col-surface); }
+/* Juniper: the brand surface with the mid green-grey as its colour. White text, and every rule written for the brand surface still applies. */
+.surface-mid[data-surface="brand"] { --surface-bg: var(--col-brand-mid); }
+/* Olive: the same, in the deep olive of the header and footer. */
+.surface-olive[data-surface="brand"] { --surface-bg: var(--col-deep); }
 
 /* Brush edge on the TOP of any block: the block paints its own colour up over
    the bottom of whatever sits above it, so no colour needs choosing. The
@@ -1379,7 +1384,7 @@ html.lenis body {
 .fw-col-forest-500 { font-weight: #4f6b66; }
 .fw-col-forest-300 { font-weight: #9db5ae; }
 .fw-col-forest-200 { font-weight: #c3d4ce; }
-.fw-col-forest-100 { font-weight: #e3ece8; }
+.fw-col-sage { font-weight: #e1e5da; }
 .fw-col-olive-900 { font-weight: #353e09; }
 .fw-col-mist { font-weight: #f3f7f4; }
 .fw-col-lime-700 { font-weight: #6b7d0e; }
@@ -1403,7 +1408,7 @@ html.lenis body {
 .fw-col-deep { font-weight: var(--col-olive-900); }
 .fw-col-brand-mid { font-weight: var(--col-forest-500); }
 .fw-col-brand-line { font-weight: var(--col-forest-300); }
-.fw-col-tint { font-weight: var(--col-forest-100); }
+.fw-col-tint { font-weight: var(--col-sage); }
 .fw-col-surface { font-weight: var(--col-mist); }
 .fw-col-accent { font-weight: var(--col-lime-500); }
 .fw-col-accent-text { font-weight: var(--col-lime-700); }
@@ -2841,6 +2846,17 @@ body.theme-fitness .cta-band__media::after {
 /* On sand the month panels go white, so they read as cards on the warm ground */
 .hikes-list[data-surface="sand"] .hikes-list__month {
 	background: var(--col-white);
+}
+
+/* On Juniper and Olive the hike list stays white, with dark text, and the plain lines go white too */
+.hikes-list.surface-mid .hikes-list__month,
+.hikes-list.surface-olive .hikes-list__month {
+	background: var(--col-white);
+	color: var(--col-ink);
+}
+.hikes-list.surface-mid .hikes-list__past li,
+.hikes-list.surface-olive .hikes-list__past li {
+	color: inherit;
 }
 
 .hikes-list__list {

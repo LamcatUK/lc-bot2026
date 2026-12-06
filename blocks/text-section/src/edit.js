@@ -16,7 +16,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				<RichText tagName="div" preserveWhiteSpace className="lc-bot2026-editor-field__control" placeholder={ __( 'Content', 'lc-bot2026' ) } value={ content } onChange={ ( v ) => setAttributes( { content: v } ) } />
 			</div>
 			<div style={ { display: 'flex', gap: '12px' } }>
-				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [{"value":"surface","label":"Page (light)"},{"value":"tint","label":"Tint"},{"value":"soft","label":"Soft accent"},{"value":"brand","label":"Brand (dark)"}] } onChange={ ( v ) => setAttributes( { surface: v } ) } /></div>
+				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [{"value":"surface","label":"Mist"},{"value":"white","label":"White"},{"value":"tint","label":"Sage"},{"value":"sand","label":"Sand"},{"value":"brandmid","label":"Juniper"},{"value":"brand","label":"Spruce"},{"value":"olive","label":"Olive"}] } onChange={ ( v ) => setAttributes( { surface: v } ) } /></div>
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Alignment', 'lc-bot2026' ) } value={ align } options={ [ { value: 'left', label: 'Left' }, { value: 'center', label: 'Centre' } ] } onChange={ ( v ) => setAttributes( { align: v } ) } /></div>
 			</div>
 			<ToggleControl label={ __( 'Brush edge at the bottom', 'lc-bot2026' ) } checked={ !! brushEdge } onChange={ ( v ) => setAttributes( { brushEdge: v } ) } />

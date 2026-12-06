@@ -64,7 +64,13 @@ function lc_bot2026_link( $text, $url, $class = 'btn' ) {
  * @return string
  */
 function lc_bot2026_surface( $value, $default = 'surface' ) {
-	return in_array( $value, array( 'surface', 'tint', 'soft', 'sand', 'brand' ), true ) ? $value : $default;
+	if ( 'soft' === $value ) {
+		return 'sand'; // Soft accent was replaced by Sand; pages saved with it now show Sand.
+	}
+	if ( in_array( $value, array( 'brandmid', 'olive' ), true ) ) {
+		return 'brand'; // the same dark surface with white text; lc_bot2026_section_extras() adds surface-mid or surface-olive.
+	}
+	return in_array( $value, array( 'surface', 'white', 'tint', 'sand', 'brand' ), true ) ? $value : $default;
 }
 
 /**
@@ -162,6 +168,12 @@ function lc_bot2026_card_term( $post_id ) {
  */
 function lc_bot2026_section_extras( $attributes ) {
 	$out = ! empty( $attributes['brushTop'] ) ? ' brush-top' : '';
+	if ( 'brandmid' === ( $attributes['surface'] ?? '' ) ) {
+		$out .= ' surface-mid';
+	}
+	if ( 'olive' === ( $attributes['surface'] ?? '' ) ) {
+		$out .= ' surface-olive';
+	}
 	foreach ( array( 'spaceTop' => 'space-top', 'spaceBottom' => 'space-bottom' ) as $key => $class ) {
 		$v = $attributes[ $key ] ?? 'normal';
 		if ( in_array( $v, array( 'none', 'small' ), true ) ) {

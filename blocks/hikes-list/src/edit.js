@@ -22,7 +22,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				<div style={ { flex: '1 1 0' } }><TextControl label={ __( 'Button text (optional)', 'lc-bot2026' ) } value={ seeAllText } onChange={ ( v ) => setAttributes( { seeAllText: v } ) } /></div>
 				<div style={ { flex: '1 1 0' } }><TextControl type="url" label={ __( 'Button address (blank = no button)', 'lc-bot2026' ) } value={ seeAllUrl } onChange={ ( v ) => setAttributes( { seeAllUrl: v } ) } /></div>
 			</div>
-			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: 'surface', label: 'Page (light)' }, { value: 'tint', label: 'Tint' }, { value: 'soft', label: 'Soft accent' }, { value: 'sand', label: 'Sand (warm light)' }, { value: 'brand', label: 'Brand (dark)' } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
+			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: 'surface', label: 'Mist' }, { value: 'white', label: 'White' }, { value: 'tint', label: 'Sage' }, { value: 'sand', label: 'Sand' }, { value: 'brandmid', label: 'Juniper' }, { value: 'brand', label: 'Spruce' }, { value: 'olive', label: 'Olive' } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
 			<div style={ { display: 'flex', gap: '12px' } }>
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Space above', 'lc-bot2026' ) } value={ spaceTop || 'normal' } options={ spaceOptions } onChange={ ( v ) => setAttributes( { spaceTop: v } ) } /></div>
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Space below', 'lc-bot2026' ) } value={ spaceBottom || 'normal' } options={ spaceOptions } onChange={ ( v ) => setAttributes( { spaceBottom: v } ) } /></div>

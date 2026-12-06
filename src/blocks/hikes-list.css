@@ -18,6 +18,17 @@
 	background: var(--col-white);
 }
 
+/* On Juniper and Olive the hike list stays white, with dark text, and the plain lines go white too */
+.hikes-list.surface-mid .hikes-list__month,
+.hikes-list.surface-olive .hikes-list__month {
+	background: var(--col-white);
+	color: var(--col-ink);
+}
+.hikes-list.surface-mid .hikes-list__past li,
+.hikes-list.surface-olive .hikes-list__past li {
+	color: inherit;
+}
+
 .hikes-list__list {
 	margin: 0;
 	padding: 0;

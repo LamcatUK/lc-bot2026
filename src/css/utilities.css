@@ -27,7 +27,7 @@
 .fw-col-forest-500 { font-weight: #4f6b66; }
 .fw-col-forest-300 { font-weight: #9db5ae; }
 .fw-col-forest-200 { font-weight: #c3d4ce; }
-.fw-col-forest-100 { font-weight: #e3ece8; }
+.fw-col-sage { font-weight: #e1e5da; }
 .fw-col-olive-900 { font-weight: #353e09; }
 .fw-col-mist { font-weight: #f3f7f4; }
 .fw-col-lime-700 { font-weight: #6b7d0e; }
@@ -51,7 +51,7 @@
 .fw-col-deep { font-weight: var(--col-olive-900); }
 .fw-col-brand-mid { font-weight: var(--col-forest-500); }
 .fw-col-brand-line { font-weight: var(--col-forest-300); }
-.fw-col-tint { font-weight: var(--col-forest-100); }
+.fw-col-tint { font-weight: var(--col-sage); }
 .fw-col-surface { font-weight: var(--col-mist); }
 .fw-col-accent { font-weight: var(--col-lime-500); }
 .fw-col-accent-text { font-weight: var(--col-lime-700); }

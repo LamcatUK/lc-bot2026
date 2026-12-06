@@ -12,7 +12,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	return (
 		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title="Tile Links" textDomain="lc-bot2026">
 			<TextControl label={ __( 'Heading', 'lc-bot2026' ) } value={ title } onChange={ ( v ) => setAttributes( { title: v } ) } />
-			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: "surface", label: "Page (light)" }, { value: "tint", label: "Tint" }, { value: "soft", label: "Soft accent" }, { value: "brand", label: "Brand (dark)" } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
+			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: "surface", label: "Mist" }, { value: "white", label: "White" }, { value: "tint", label: "Sage" }, { value: "sand", label: "Sand" }, { value: "brandmid", label: "Juniper" }, { value: "brand", label: "Spruce" }, { value: "olive", label: "Olive" } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
 			<SelectControl label={ __( 'Tile shape', 'lc-bot2026' ) } value={ tileRatio } options={ [ { value: 'original', label: __( 'Original (no crop)', 'lc-bot2026' ) }, { value: 'landscape', label: __( 'Landscape (3:2)', 'lc-bot2026' ) }, { value: 'square', label: __( 'Square (1:1)', 'lc-bot2026' ) }, { value: 'portrait', label: __( 'Portrait (3:4)', 'lc-bot2026' ) } ] } onChange={ ( v ) => setAttributes( { tileRatio: v } ) } />
 			<RepeaterField
 				label={ __( 'Tiles', 'lc-bot2026' ) }

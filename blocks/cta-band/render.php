@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$surface   = lc_bot2026_surface( $attributes['surface'] ?? 'soft', 'soft' );
+$surface   = lc_bot2026_surface( $attributes['surface'] ?? 'sand', 'sand' );
 $has_image = ! empty( $attributes['imageId'] ) || ! empty( $attributes['imageUrl'] );
 if ( $has_image ) {
 	$surface = 'brand';

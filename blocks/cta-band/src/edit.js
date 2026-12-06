@@ -12,7 +12,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title="Call to Action Band" textDomain="lc-bot2026">
 			<TextControl label={ __( 'Heading', 'lc-bot2026' ) } value={ title } onChange={ ( v ) => setAttributes( { title: v } ) } />
 			<TextareaControl label={ __( 'Text', 'lc-bot2026' ) } value={ text } onChange={ ( v ) => setAttributes( { text: v } ) } />
-			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: "surface", label: "Page (light)" }, { value: "tint", label: "Tint" }, { value: "soft", label: "Soft accent" }, { value: "brand", label: "Brand (dark)" } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
+			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: "surface", label: "Mist" }, { value: "white", label: "White" }, { value: "tint", label: "Sage" }, { value: "sand", label: "Sand" }, { value: "brandmid", label: "Juniper" }, { value: "brand", label: "Spruce" }, { value: "olive", label: "Olive" } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
 			<div className="lc-bot2026-editor-field">
 				<label className="lc-bot2026-editor-field__label">{ __( 'Background photo (optional, makes the band dark with a drifting photo)', 'lc-bot2026' ) }</label>
 				<MediaUploadCheck>

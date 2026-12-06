@@ -14,7 +14,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<TextControl type="number" label={ __( 'Form ID (0 = the default form)', 'lc-bot2026' ) } value={ formId || 0 } onChange={ ( v ) => setAttributes( { formId: parseInt( v, 10 ) || 0 } ) } />
 			<TextControl label={ __( 'Heading', 'lc-bot2026' ) } value={ title } onChange={ ( v ) => setAttributes( { title: v } ) } />
 			<TextareaControl label={ __( 'Text', 'lc-bot2026' ) } value={ text } onChange={ ( v ) => setAttributes( { text: v } ) } />
-			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: 'brand', label: 'Brand (dark)' }, { value: 'surface', label: 'Page (light)' }, { value: 'tint', label: 'Tint' }, { value: 'soft', label: 'Soft accent' } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
+			<SelectControl label={ __( 'Surface', 'lc-bot2026' ) } value={ surface } options={ [ { value: 'brandmid', label: 'Juniper' }, { value: 'brand', label: 'Spruce' }, { value: 'olive', label: 'Olive' }, { value: 'surface', label: 'Mist' }, { value: 'white', label: 'White' }, { value: 'tint', label: 'Sage' }, { value: 'sand', label: 'Sand' } ] } onChange={ ( v ) => setAttributes( { surface: v } ) } />
 			<div style={ { display: 'flex', gap: '12px' } }>
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Space above', 'lc-bot2026' ) } value={ spaceTop || 'normal' } options={ spaceOptions } onChange={ ( v ) => setAttributes( { spaceTop: v } ) } /></div>
 				<div style={ { flex: '1 1 0' } }><SelectControl label={ __( 'Space below', 'lc-bot2026' ) } value={ spaceBottom || 'normal' } options={ spaceOptions } onChange={ ( v ) => setAttributes( { spaceBottom: v } ) } /></div>

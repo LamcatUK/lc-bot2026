@@ -18,7 +18,7 @@
   --col-forest-500: #4f6b66;
   --col-forest-300: #9db5ae;
   --col-forest-200: #c3d4ce;
-  --col-forest-100: #e3ece8;
+  --col-sage: #e1e5da;
   --col-olive-900: #353e09; /* sampled from Simone's darker-green header mock-up */
   --col-mist: #f3f7f4;
   --col-lime-700: #6b7d0e;
@@ -45,7 +45,7 @@
   --col-deep: var(--col-olive-900); /* header and footer only */
   --col-brand-mid: var(--col-forest-500);
   --col-brand-line: var(--col-forest-300);
-  --col-tint: var(--col-forest-100);
+  --col-tint: var(--col-sage);
   --col-surface: var(--col-mist);
   --col-accent: var(--col-lime-500);
   --col-accent-text: var(--col-lime-700);
