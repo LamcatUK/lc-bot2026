@@ -52,6 +52,10 @@ function lc_bot2026_convert_upload_to_webp( $upload ) {
 	if ( is_wp_error( $editor ) ) {
 		return $upload;
 	}
+	// Phone photos are often stored sideways with a rotation flag. WebP drops the flag, so turn the pixels first.
+	if ( method_exists( $editor, 'maybe_exif_rotate' ) ) {
+		$editor->maybe_exif_rotate();
+	}
 
 	$webp   = preg_replace( '/\.jpe?g$/i', '.webp', $upload['file'] );
 	$unique = wp_unique_filename( dirname( $webp ), basename( $webp ) );
