@@ -94,12 +94,18 @@ figcaption {
 	margin-top: 0.5em;
 	font-size: 0.875rem;
 	line-height: var(--line-height-base);
-	color: #6c757d;
+	color: var(--col-brand-mid);
 }
 
 ul,
 ol {
 	padding-left: var(--space-4);
+}
+
+/* The ring every control shows from the keyboard; --focus-ring flips to white on dark bands and photos. */
+:focus-visible {
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 3px;
 }
 
 .visually-hidden {
@@ -112,4 +118,23 @@ ol {
 	clip: rect(0, 0, 0, 0) !important;
 	white-space: nowrap !important;
 	border: 0 !important;
+}
+
+/* The skip link is hidden until the keyboard lands on it, then it shows. */
+a.visually-hidden:focus,
+a.visually-hidden:focus-visible {
+	position: fixed !important;
+	top: var(--space-2);
+	left: var(--space-2);
+	z-index: 1000;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0.75rem 1.25rem !important;
+	overflow: visible !important;
+	clip: auto !important;
+	white-space: normal !important;
+	background: var(--col-white);
+	color: var(--col-ink);
+	outline-color: var(--col-deep);
 }

@@ -78,7 +78,7 @@
 	}
 }
 .collaborators__item:has(a:focus-visible) {
-	outline: 3px solid var(--col-accent);
+	outline: 3px solid var(--focus-ring);
 	outline-offset: 3px;
 }
 .collaborators__item:hover .collaborators__link {
@@ -196,7 +196,7 @@
 
 		&:focus-visible {
 			border-color: var(--col-brand);
-			outline: 3px solid var(--col-accent);
+			outline: 3px solid var(--focus-ring);
 			outline-offset: 1px;
 		}
 	}
@@ -226,7 +226,7 @@
 	& .wpcf7-not-valid-tip {
 		margin-top: 0.3rem;
 		font-size: var(--fs-small);
-		color: #b00020;
+		color: var(--col-danger);
 	}
 	/* CF7's own stylesheet is switched off, so this does what it did: no message box
 	   until there is a message. It is empty and in the "init" state until a submit. */
@@ -237,7 +237,7 @@
 	& .wpcf7-response-output {
 		margin: 0;
 		padding: 0.8em 1em;
-		border: 2px solid var(--col-brand-line);
+		border: 2px solid color-mix(in srgb, var(--col-brand-mid) 70%, var(--col-white));
 		border-radius: 0.75rem;
 		font-size: var(--fs-small);
 	}
@@ -287,7 +287,7 @@
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(90deg, rgb(31 40 39 / 0.82) 0, rgb(31 40 39 / 0.5) 65%, rgb(31 40 39 / 0.3) 100%);
+		background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 82%, transparent) 0, color-mix(in srgb, var(--col-ink) 50%, transparent) 65%, color-mix(in srgb, var(--col-ink) 30%, transparent) 100%);
 	}
 }
 .cta-band--image .cta-band__inner {
@@ -295,7 +295,7 @@
 	z-index: 1;
 }
 body.theme-fitness .cta-band__media::after {
-	background: linear-gradient(90deg, rgb(6 32 59 / 0.85) 0, rgb(6 32 59 / 0.5) 65%, rgb(6 32 59 / 0.3) 100%);
+	background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 85%, transparent) 0, color-mix(in srgb, var(--col-ink) 50%, transparent) 65%, color-mix(in srgb, var(--col-ink) 30%, transparent) 100%);
 }
 /* With a brush edge at the top, the photo itself reaches up into the edge zone
    and is masked by the brush shape (no separate coloured edge). The mask lives on
@@ -306,8 +306,8 @@ body.theme-fitness .cta-band__media::after {
 .cta-band--image.brush-top .cta-band__media {
 	top: calc(1px - var(--edge-height));
 	transform: scaleY(-1);
-	-webkit-mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(#000, #000) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
-	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(#000, #000) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
+	-webkit-mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(var(--col-black), var(--col-black)) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
+	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(var(--col-black), var(--col-black)) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
 }
 .cta-band__media-inner {
 	position: absolute;
@@ -370,7 +370,7 @@ body.theme-fitness .cta-band__media::after {
 			color: var(--col-accent-text);
 		}
 		&:focus-visible {
-			outline: 3px solid var(--col-accent);
+			outline: 3px solid var(--focus-ring);
 			outline-offset: 2px;
 		}
 	}
@@ -486,7 +486,7 @@ body.theme-fitness .cta-band__media::after {
 	border-top: 1px solid color-mix(in srgb, var(--col-brand-line) 50%, transparent);
 
 	&:has(a:focus-visible) {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: -3px;
 	}
 	&:hover .hikes-list__link {
@@ -508,8 +508,6 @@ body.theme-fitness .cta-band__media::after {
 .hikes-list__mon {
 	font-size: var(--fs-small);
 	font-weight: var(--fw-bold);
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
 }
 .hikes-list__day {
 	margin-block: 0.1em 0.05em;
@@ -550,12 +548,11 @@ body.theme-fitness .cta-band__media::after {
 	font-size: var(--fs-small);
 	color: var(--col-brand-mid);
 }
-/* time · price · place on one line, the dots drawn here so phones can stack the parts instead */
-.hikes-list__time + .hikes-list__price::before,
-.hikes-list__time + .hikes-list__where::before,
-.hikes-list__price + .hikes-list__where::before {
-	content: " · ";
-	font-weight: var(--fw-300);
+/* time, price and place on one line, spaced apart; phones stack the parts instead */
+.hikes-list__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--space-3);
 }
 /* The labels and the long date are for phones; wider screens keep the date column and one line. */
 .hikes-list__label,
@@ -695,10 +692,6 @@ body.theme-fitness .cta-band__media::after {
 	.hikes-list__price {
 		order: 7;
 	}
-	.hikes-list__price::before,
-	.hikes-list__where::before {
-		content: none !important;
-	}
 	.hikes-list__label {
 		display: inline;
 		font-weight: var(--fw-bold);
@@ -809,7 +802,7 @@ body.theme-fitness .cta-band__media::after {
 		border-color: var(--col-accent);
 	}
 	&:focus-visible {
-		outline: 3px solid var(--col-ink);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 3px;
 	}
 }
@@ -831,7 +824,7 @@ body.theme-fitness .cta-band__media::after {
 
 	/* Keyboard focus lands on the title link, so ring the whole card */
 	&:has(a:focus-visible) {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 6px;
 	}
 }
@@ -846,7 +839,7 @@ body.theme-fitness .cta-band__media::after {
 	position: relative;
 	aspect-ratio: 3 / 2;
 	background: var(--col-tint);
-	box-shadow: 0 6px 18px rgb(31 40 39 / 0.18);
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--col-ink) 18%, transparent);
 	transition: rotate 300ms ease;
 
 	/* Filled absolutely so a short or wide photo can never shrink the box */
@@ -1011,7 +1004,7 @@ body.theme-fitness .cta-band__media::after {
 		color: var(--col-ink);
 
 		&:focus-visible {
-			outline: 3px solid var(--col-accent);
+			outline: 3px solid var(--focus-ring);
 			outline-offset: 2px;
 		}
 	}
@@ -1105,11 +1098,11 @@ body.theme-fitness .cta-band__media::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(90deg, rgb(31 40 39 / 0.85) 0, rgb(31 40 39 / 0.45) 60%, rgb(31 40 39 / 0.2) 100%);
+		background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 85%, transparent) 0, color-mix(in srgb, var(--col-ink) 45%, transparent) 60%, color-mix(in srgb, var(--col-ink) 20%, transparent) 100%);
 	}
 }
 body.theme-fitness .page-hero--image .page-hero__media::after {
-	background: linear-gradient(90deg, rgb(6 32 59 / 0.88) 0, rgb(6 32 59 / 0.5) 60%, rgb(6 32 59 / 0.2) 100%);
+	background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 88%, transparent) 0, color-mix(in srgb, var(--col-ink) 50%, transparent) 60%, color-mix(in srgb, var(--col-ink) 20%, transparent) 100%);
 }
 
 /* Deeper than other blocks: more room under the copy, before the brush edge */
@@ -1310,7 +1303,7 @@ body.single-product .page-hero h1 {
 	}
 	& figcaption span {
 		font-size: var(--fs-small);
-		opacity: 0.8;
+		opacity: 0.9;
 	}
 }
 [data-surface="brand"] .pullquote__figure::before {
@@ -1335,7 +1328,7 @@ body.single-product .page-hero h1 {
 		display: none;
 	}
 	&:focus-visible {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 4px;
 	}
 }
@@ -1376,7 +1369,7 @@ body.single-product .page-hero h1 {
 		color: var(--col-ink);
 	}
 	&:focus-visible {
-		outline: 3px solid var(--col-ink);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 3px;
 	}
 }
@@ -1403,17 +1396,17 @@ body.single-product .page-hero h1 {
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
-	background: #1f2827;
+	background: var(--col-ink);
 
 	&::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: rgb(31 40 39 / 0.72);
+		background: color-mix(in srgb, var(--col-ink) 72%, transparent);
 	}
 }
 body.theme-fitness .pullquote__media::after {
-	background: rgb(6 32 59 / 0.75);
+	background: color-mix(in srgb, var(--col-ink) 75%, transparent);
 }
 .pullquote__media-inner {
 	position: absolute;
@@ -1435,8 +1428,8 @@ body.theme-fitness .pullquote__media::after {
 .pullquote--image.brush-top .pullquote__media {
 	top: calc(1px - var(--edge-height));
 	transform: scaleY(-1);
-	-webkit-mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(#000, #000) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
-	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(#000, #000) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
+	-webkit-mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(var(--col-black), var(--col-black)) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
+	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(var(--col-black), var(--col-black)) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
 }
 .pullquote--image.brush-top .pullquote__media-inner {
 	transform: scaleY(-1);
@@ -1538,7 +1531,7 @@ body.theme-fitness .pullquote__media::after {
 	padding: 0;
 	overflow: hidden;
 	background: var(--col-brand);
-	box-shadow: 0 6px 18px rgb(31 40 39 / 0.18);
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--col-ink) 18%, transparent);
 	cursor: pointer;
 }
 
@@ -1557,7 +1550,7 @@ body.theme-fitness .pullquote__media::after {
 	translate: -50% -50%;
 	border-radius: 50%;
 	background: var(--col-white);
-	box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+	box-shadow: 0 4px 14px color-mix(in srgb, var(--col-black) 30%, transparent);
 	transition: scale var(--transition);
 
 	&::after {
@@ -1583,7 +1576,7 @@ body.theme-fitness .pullquote__media::after {
 	outline: none;
 }
 .video-facade:focus-visible .video-facade__play {
-	outline: 3px solid var(--col-accent);
+	outline: 3px solid var(--focus-ring);
 	outline-offset: 4px;
 }
 
@@ -1597,7 +1590,7 @@ body.theme-fitness .pullquote__media::after {
 	background: var(--col-black);
 
 	&::backdrop {
-		background: rgb(0 0 0 / 0.8);
+		background: color-mix(in srgb, var(--col-black) 80%, transparent);
 	}
 }
 
@@ -1672,11 +1665,13 @@ body.theme-fitness .pullquote__media::after {
 	color: var(--col-white);
 	text-decoration: none;
 
-	&:hover img {
-		transform: scale(1.04);
+	transition: transform 200ms ease;
+
+	&:hover {
+		transform: translateY(-3px);
 	}
 	&:focus-visible {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 4px;
 	}
 }
@@ -1691,14 +1686,13 @@ body.theme-fitness .pullquote__media::after {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 400ms ease;
 	}
 
 	&::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(180deg, transparent 40%, rgb(31 40 39 / 0.85));
+		background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--col-ink) 85%, transparent));
 	}
 }
 .tile-links__title {
@@ -1710,8 +1704,11 @@ body.theme-fitness .pullquote__media::after {
 	line-height: 1.04;
 }
 @media (prefers-reduced-motion: reduce) {
-	.tile-links__frame img {
+	.tile-links__tile {
 		transition: none;
+	}
+	.tile-links__tile:hover {
+		transform: none;
 	}
 }
 

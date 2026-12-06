@@ -226,3 +226,19 @@ a {
 .grain[data-surface="brand"].brush-edge::after {
 	background-image: url("../img/grain-light.svg?v=2");
 }
+
+/* Focus ring colour by band: white where the band behind is dark, the deep olive elsewhere. */
+[data-surface="brand"],
+#masthead,
+#footer,
+.page-hero--image,
+.cta-band--image,
+.pullquote--image {
+	--focus-ring: var(--col-white);
+}
+/* White cards keep the dark ring, even on a dark band. */
+.hikes-list__month,
+.collaborators__item,
+.latest-news__card {
+	--focus-ring: var(--col-deep);
+}

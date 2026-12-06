@@ -45,7 +45,7 @@
 			color: var(--col-accent-text);
 		}
 		&:focus-visible {
-			outline: 3px solid var(--col-accent);
+			outline: 3px solid var(--focus-ring);
 			outline-offset: 2px;
 		}
 	}

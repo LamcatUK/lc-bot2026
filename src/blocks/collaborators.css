@@ -74,7 +74,7 @@
 	}
 }
 .collaborators__item:has(a:focus-visible) {
-	outline: 3px solid var(--col-accent);
+	outline: 3px solid var(--focus-ring);
 	outline-offset: 3px;
 }
 .collaborators__item:hover .collaborators__link {

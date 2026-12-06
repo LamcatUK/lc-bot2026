@@ -37,7 +37,7 @@
 	}
 	& figcaption span {
 		font-size: var(--fs-small);
-		opacity: 0.8;
+		opacity: 0.9;
 	}
 }
 [data-surface="brand"] .pullquote__figure::before {
@@ -62,7 +62,7 @@
 		display: none;
 	}
 	&:focus-visible {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 4px;
 	}
 }
@@ -103,7 +103,7 @@
 		color: var(--col-ink);
 	}
 	&:focus-visible {
-		outline: 3px solid var(--col-ink);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 3px;
 	}
 }
@@ -130,17 +130,17 @@
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
-	background: #1f2827;
+	background: var(--col-ink);
 
 	&::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: rgb(31 40 39 / 0.72);
+		background: color-mix(in srgb, var(--col-ink) 72%, transparent);
 	}
 }
 body.theme-fitness .pullquote__media::after {
-	background: rgb(6 32 59 / 0.75);
+	background: color-mix(in srgb, var(--col-ink) 75%, transparent);
 }
 .pullquote__media-inner {
 	position: absolute;
@@ -162,8 +162,8 @@ body.theme-fitness .pullquote__media::after {
 .pullquote--image.brush-top .pullquote__media {
 	top: calc(1px - var(--edge-height));
 	transform: scaleY(-1);
-	-webkit-mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(#000, #000) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
-	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(#000, #000) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
+	-webkit-mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(var(--col-black), var(--col-black)) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
+	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(var(--col-black), var(--col-black)) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
 }
 .pullquote--image.brush-top .pullquote__media-inner {
 	transform: scaleY(-1);

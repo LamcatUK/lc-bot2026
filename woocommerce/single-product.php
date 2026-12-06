@@ -18,7 +18,7 @@ while ( have_posts() ) {
 	$is_hike = (bool) $facts['ts'];
 	$cats    = get_the_terms( get_the_ID(), 'product_cat' );
 	$cat     = ( $cats && ! is_wp_error( $cats ) ) ? $cats[0] : null;
-	$intro   = $is_hike ? implode( ' · ', array_filter( array( $facts['date'], $facts['time'], $facts['location'] ) ) ) : '';
+	$intro   = $is_hike ? implode( '<br>', array_map( 'esc_html', array_filter( array( $facts['date'], $facts['time'], $facts['location'] ) ) ) ) : '';
 
 	echo render_block( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output is escaped in its render.php.
 		array(
@@ -26,7 +26,7 @@ while ( have_posts() ) {
 			'attrs'        => array(
 				'title'    => get_the_title(),
 				'pillText' => ( $cat && 'uncategorized' !== $cat->slug ) ? $cat->name : '',
-				'intro'    => esc_html( $intro ),
+				'intro'    => $intro, // each part is escaped above; the hero passes it through wp_kses_post.
 			),
 			'innerBlocks'  => array(),
 			'innerHTML'    => '',

@@ -40,7 +40,7 @@
 		border-color: var(--col-accent);
 	}
 	&:focus-visible {
-		outline: 3px solid var(--col-ink);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 3px;
 	}
 }
@@ -62,7 +62,7 @@
 
 	/* Keyboard focus lands on the title link, so ring the whole card */
 	&:has(a:focus-visible) {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 6px;
 	}
 }
@@ -77,7 +77,7 @@
 	position: relative;
 	aspect-ratio: 3 / 2;
 	background: var(--col-tint);
-	box-shadow: 0 6px 18px rgb(31 40 39 / 0.18);
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--col-ink) 18%, transparent);
 	transition: rotate 300ms ease;
 
 	/* Filled absolutely so a short or wide photo can never shrink the box */

@@ -19,7 +19,7 @@ html.lenis body {
    rather than a hard wipe. Without JS or with reduced motion --paint falls back
    to 1: fully painted. */
 .pill::before {
-	--paint-mask: linear-gradient(90deg, #000 calc(var(--paint, 1) * 140% - 40%), transparent calc(var(--paint, 1) * 140%));
+	--paint-mask: linear-gradient(90deg, var(--col-black) calc(var(--paint, 1) * 140% - 40%), transparent calc(var(--paint, 1) * 140%));
 	-webkit-mask-composite: source-in;
 	mask-composite: intersect;
 	-webkit-mask-image: url("../img/brush/brush-pill.svg?v=2"), var(--paint-mask);

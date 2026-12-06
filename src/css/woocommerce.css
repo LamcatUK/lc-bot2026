@@ -65,7 +65,7 @@
 	font-weight: var(--fw-bold);
 }
 .hike__stock--sold {
-	color: #b00020;
+	color: var(--col-danger);
 }
 
 /* WooCommerce's add to cart form, in the theme's own look */
@@ -140,14 +140,14 @@
 		font-weight: var(--fw-bold);
 	}
 	& .required {
-		color: #b00020;
+		color: var(--col-danger);
 	}
 }
 
 .hike__calendar {
 	margin-top: var(--space-4);
 	padding-top: var(--space-3);
-	border-top: 1px solid var(--col-line, rgb(0 0 0 / 0.12));
+	border-top: 1px solid var(--col-line, color-mix(in srgb, var(--col-black) 12%, transparent));
 	font-size: var(--fs-sm, 0.9rem);
 
 	& ul {

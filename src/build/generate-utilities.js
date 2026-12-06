@@ -35,7 +35,9 @@ function generateUtilities() {
 	for (const [key, def] of Object.entries(utilities)) {
 		const base = def.className || key;
 		const tokens = readTokensFromFile(tokensFile);
-		const values = def.tokenPrefix ? tokens : def.values;
+		const values = def.tokenPrefix
+			? Object.fromEntries(Object.entries(tokens).filter(([name]) => name.startsWith(def.tokenPrefix)))
+			: def.values;
 		const bps = def.responsive === false ? [''] : Object.keys(breakpoints);
 		for (const bp of bps) {
 			for (const [suffix, value] of Object.entries(values)) {

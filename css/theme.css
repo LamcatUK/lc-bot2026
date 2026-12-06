@@ -12,6 +12,7 @@
 	   semantic tokens below via body.theme-fitness (not a second ramp name). */
   --col-white: #ffffff;
   --col-black: #000000;
+  --col-danger: #b00020; /* errors and sold out */
 
   --col-forest-900: #1f2827;
   --col-forest-700: #303c3b;
@@ -21,7 +22,7 @@
   --col-sage: #e1e5da;
   --col-olive-900: #353e09; /* sampled from Simone's darker-green header mock-up */
   --col-mist: #f3f7f4;
-  --col-lime-700: #6b7d0e;
+  --col-lime-700: #586809;
   --col-lime-500: #b3cc1c;
   --col-lime-300: #dfe98c;
   --col-lime-200: #e8efae;
@@ -43,6 +44,7 @@
   --col-ink: var(--col-forest-900);
   --col-brand: var(--col-forest-700);
   --col-deep: var(--col-olive-900); /* header and footer only */
+  --focus-ring: var(--col-deep); /* the keyboard focus ring: dark on light bands, white on dark ones (see typography.css) */
   --col-brand-mid: var(--col-forest-500);
   --col-brand-line: var(--col-forest-300);
   --col-tint: var(--col-sage);
@@ -234,12 +236,18 @@ figcaption {
 	margin-top: 0.5em;
 	font-size: 0.875rem;
 	line-height: var(--line-height-base);
-	color: #6c757d;
+	color: var(--col-brand-mid);
 }
 
 ul,
 ol {
 	padding-left: var(--space-4);
+}
+
+/* The ring every control shows from the keyboard; --focus-ring flips to white on dark bands and photos. */
+:focus-visible {
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 3px;
 }
 
 .visually-hidden {
@@ -254,6 +262,24 @@ ol {
 	border: 0 !important;
 }
 
+/* The skip link is hidden until the keyboard lands on it, then it shows. */
+a.visually-hidden:focus,
+a.visually-hidden:focus-visible {
+	position: fixed !important;
+	top: var(--space-2);
+	left: var(--space-2);
+	z-index: 1000;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0.75rem 1.25rem !important;
+	overflow: visible !important;
+	clip: auto !important;
+	white-space: normal !important;
+	background: var(--col-white);
+	color: var(--col-ink);
+	outline-color: var(--col-deep);
+}
 @font-face {
 	font-family: "Montserrat";
 	/* One variable file covers every weight, so a weight can be set to any value from 100 to 900 */
@@ -475,6 +501,22 @@ a {
 .grain[data-surface="brand"].brush-top::before,
 .grain[data-surface="brand"].brush-edge::after {
 	background-image: url("../img/grain-light.svg?v=2");
+}
+
+/* Focus ring colour by band: white where the band behind is dark, the deep olive elsewhere. */
+[data-surface="brand"],
+#masthead,
+#footer,
+.page-hero--image,
+.cta-band--image,
+.pullquote--image {
+	--focus-ring: var(--col-white);
+}
+/* White cards keep the dark ring, even on a dark band. */
+.hikes-list__month,
+.collaborators__item,
+.latest-news__card {
+	--focus-ring: var(--col-deep);
 }
 /*
  * Structural grid container rules. The actual `.col-*` / `.col-md-*` span
@@ -739,7 +781,7 @@ main table:not(.shop_table):not(.woocommerce-table) {
 	}
 
 .nav-link:focus-visible {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 2px;
 	}
 
@@ -839,7 +881,7 @@ main table:not(.shop_table):not(.woocommerce-table) {
 		background: var(--col-brand-mid);
 	}
 .navbar-basket:focus-visible {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 2px;
 	}
 .navbar-basket__count {
@@ -909,6 +951,12 @@ main table:not(.shop_table):not(.woocommerce-table) {
 	}
 	.footer__brand {
 		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 420px) {
+	.footer__grid {
+		grid-template-columns: 1fr;
 	}
 }
 
@@ -1017,19 +1065,19 @@ select {
 	display: block;
 	width: 100%;
 	padding: var(--space-2);
-	border: 1px solid var(--col-brand-line);
+	border: 1px solid color-mix(in srgb, var(--col-brand-mid) 70%, var(--col-white));
 	border-radius: var(--radius-sm);
 	background-color: var(--col-white);
 	color: var(--col-body);
 }
 :is(input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="image"]),textarea,select):focus-visible {
-		outline: 2px solid var(--col-primary);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 1px;
 	}
 
 .btn {
 	display: inline-block;
-	padding: 0.8em 1.6em;
+	padding: 0.72em 1.6em;
 	border: 2px solid var(--col-accent);
 	border-radius: 999px;
 	background-color: var(--col-accent);
@@ -1048,9 +1096,13 @@ select {
 	}
 
 .btn:focus-visible {
-		outline: 3px solid var(--col-ink);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 3px;
 	}
+
+.btn:active {
+	transform: translateY(1px);
+}
 
 .btn:disabled,
 .btn[aria-disabled="true"] {
@@ -1099,7 +1151,7 @@ html.lenis body {
    rather than a hard wipe. Without JS or with reduced motion --paint falls back
    to 1: fully painted. */
 .pill::before {
-	--paint-mask: linear-gradient(90deg, #000 calc(var(--paint, 1) * 140% - 40%), transparent calc(var(--paint, 1) * 140%));
+	--paint-mask: linear-gradient(90deg, var(--col-black) calc(var(--paint, 1) * 140% - 40%), transparent calc(var(--paint, 1) * 140%));
 	mask-composite: intersect;
 	mask-image: url("../img/brush/brush-pill.svg?v=2"), var(--paint-mask);
 	mask-size: 100% 100%, 100% 100%;
@@ -1226,7 +1278,7 @@ html.lenis body {
 	font-weight: var(--fw-bold);
 }
 .hike__stock--sold {
-	color: #b00020;
+	color: var(--col-danger);
 }
 
 /* WooCommerce's add to cart form, in the theme's own look */
@@ -1297,13 +1349,13 @@ html.lenis body {
 		font-weight: var(--fw-bold);
 	}
 .woo-page .required {
-		color: #b00020;
+		color: var(--col-danger);
 	}
 
 .hike__calendar {
 	margin-top: var(--space-4);
 	padding-top: var(--space-3);
-	border-top: 1px solid var(--col-line, rgb(0 0 0 / 0.12));
+	border-top: 1px solid var(--col-line, color-mix(in srgb, var(--col-black) 12%, transparent));
 	font-size: var(--fs-sm, 0.9rem);
 }
 
@@ -1377,57 +1429,6 @@ html.lenis body {
 .text-start { text-align: left; }
 .text-center { text-align: center; }
 .text-end { text-align: right; }
-.fw-col-white { font-weight: #ffffff; }
-.fw-col-black { font-weight: #000000; }
-.fw-col-forest-900 { font-weight: #1f2827; }
-.fw-col-forest-700 { font-weight: #303c3b; }
-.fw-col-forest-500 { font-weight: #4f6b66; }
-.fw-col-forest-300 { font-weight: #9db5ae; }
-.fw-col-forest-200 { font-weight: #c3d4ce; }
-.fw-col-sage { font-weight: #e1e5da; }
-.fw-col-olive-900 { font-weight: #353e09; }
-.fw-col-mist { font-weight: #f3f7f4; }
-.fw-col-lime-700 { font-weight: #6b7d0e; }
-.fw-col-lime-500 { font-weight: #b3cc1c; }
-.fw-col-lime-300 { font-weight: #dfe98c; }
-.fw-col-lime-200 { font-weight: #e8efae; }
-.fw-col-lime-100 { font-weight: #f1f6cf; }
-.fw-col-navy-900 { font-weight: #06203b; }
-.fw-col-navy-700 { font-weight: #0a345e; }
-.fw-col-navy-500 { font-weight: #3d6a9b; }
-.fw-col-navy-300 { font-weight: #9fb9d6; }
-.fw-col-navy-100 { font-weight: #dde8f3; }
-.fw-col-sky { font-weight: #f4f7fb; }
-.fw-col-sand { font-weight: #f3eee3; }
-.fw-col-pink-700 { font-weight: #b0178f; }
-.fw-col-pink-500 { font-weight: #fd78e1; }
-.fw-col-pink-300 { font-weight: #fdc1f1; }
-.fw-col-pink-100 { font-weight: #fee6fa; }
-.fw-col-ink { font-weight: var(--col-forest-900); }
-.fw-col-brand { font-weight: var(--col-forest-700); }
-.fw-col-deep { font-weight: var(--col-olive-900); }
-.fw-col-brand-mid { font-weight: var(--col-forest-500); }
-.fw-col-brand-line { font-weight: var(--col-forest-300); }
-.fw-col-tint { font-weight: var(--col-sage); }
-.fw-col-surface { font-weight: var(--col-mist); }
-.fw-col-accent { font-weight: var(--col-lime-500); }
-.fw-col-accent-text { font-weight: var(--col-lime-700); }
-.fw-col-wash { font-weight: var(--col-lime-200); }
-.fw-col-wash-soft { font-weight: var(--col-lime-100); }
-.fw-col-primary { font-weight: var(--col-accent-text); }
-.fw-col-body { font-weight: var(--col-ink); }
-.fw-col-body-bg { font-weight: var(--col-surface); }
-.fw-font-family-base { font-weight: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.fw-font-family-display { font-weight: "Lemonado", "Montserrat", system-ui, sans-serif; }
-.fw-fs-base { font-weight: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); }
-.fw-fs-lead { font-weight: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); }
-.fw-fs-h1 { font-weight: clamp(2.8rem, 1.8rem + 4vw, 5rem); }
-.fw-fs-h2 { font-weight: clamp(2.2rem, 1.6rem + 2.4vw, 3.5rem); }
-.fw-fs-h3 { font-weight: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
-.fw-fs-h4 { font-weight: 1.25rem; }
-.fw-fs-h5 { font-weight: 1.1rem; }
-.fw-fs-h6 { font-weight: 1rem; }
-.fw-fs-small { font-weight: 0.875rem; }
 .fw-fw-300 { font-weight: 300; }
 .fw-fw-400 { font-weight: 400; }
 .fw-fw-600 { font-weight: 600; }
@@ -1435,30 +1436,6 @@ html.lenis body {
 .fw-fw-normal { font-weight: var(--fw-300); }
 .fw-fw-semibold { font-weight: var(--fw-bold); }
 .fw-fw-bold { font-weight: 500; }
-.fw-line-height-base { font-weight: 1.7; }
-.fw-line-height-heading { font-weight: 1.04; }
-.fw-measure { font-weight: 62ch; }
-.fw-space-0 { font-weight: 0; }
-.fw-space-1 { font-weight: 0.25rem; }
-.fw-space-2 { font-weight: 0.5rem; }
-.fw-space-3 { font-weight: 1rem; }
-.fw-space-4 { font-weight: 1.5rem; }
-.fw-space-5 { font-weight: 3rem; }
-.fw-space-6 { font-weight: 5rem; }
-.fw-radius-sm { font-weight: 0.25rem; }
-.fw-radius-lg { font-weight: 0.5rem; }
-.fw-shadow-sm { font-weight: 0 1px 2px rgb(0 0 0 / 0.08); }
-.fw-shadow-lg { font-weight: 0 8px 24px rgb(0 0 0 / 0.12); }
-.fw-transition { font-weight: 150ms ease-in-out; }
-.fw-container-max-width { font-weight: 1320px; }
-.fw-container-padding { font-weight: 2rem; }
-.fw-grid-columns { font-weight: 12; }
-.fw-grid-gutter { font-weight: var(--space-3); }
-.fw-grid-min { font-weight: 16rem; }
-.fw-nav-height { font-weight: 4rem; }
-.fw-section-pad { font-weight: clamp(2.5rem, 1.75rem + 3.5vw, 4.5rem); }
-.fw-edge-height { font-weight: clamp(48px, 7vw, 90px); }
-.fw-edge-overlap { font-weight: calc(var(--edge-height) * 0.75); }
 .w-25 { width: 25%; }
 .w-50 { width: 50%; }
 .w-75 { width: 75%; }
@@ -2484,7 +2461,7 @@ html.lenis body {
 		outline: none;
 	}
 .collaborators__item:has(a:focus-visible) {
-	outline: 3px solid var(--col-accent);
+	outline: 3px solid var(--focus-ring);
 	outline-offset: 3px;
 }
 .collaborators__item:hover .collaborators__link {
@@ -2593,7 +2570,7 @@ html.lenis body {
 	}
 :is(.contact__form input[type="text"],.contact__form input[type="email"],.contact__form input[type="tel"],.contact__form input[type="number"],.contact__form select,.contact__form textarea):focus-visible {
 			border-color: var(--col-brand);
-			outline: 3px solid var(--col-accent);
+			outline: 3px solid var(--focus-ring);
 			outline-offset: 1px;
 		}
 .contact__form textarea {
@@ -2620,7 +2597,7 @@ html.lenis body {
 .contact__form .wpcf7-not-valid-tip {
 		margin-top: 0.3rem;
 		font-size: var(--fs-small);
-		color: #b00020;
+		color: var(--col-danger);
 	}
 /* CF7's own stylesheet is switched off, so this does what it did: no message box
 	   until there is a message. It is empty and in the "init" state until a submit. */
@@ -2630,7 +2607,7 @@ html.lenis body {
 .contact__form .wpcf7-response-output {
 		margin: 0;
 		padding: 0.8em 1em;
-		border: 2px solid var(--col-brand-line);
+		border: 2px solid color-mix(in srgb, var(--col-brand-mid) 70%, var(--col-white));
 		border-radius: 0.75rem;
 		font-size: var(--fs-small);
 	}
@@ -2678,14 +2655,14 @@ html.lenis body {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(90deg, rgb(31 40 39 / 0.82) 0, rgb(31 40 39 / 0.5) 65%, rgb(31 40 39 / 0.3) 100%);
+		background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 82%, transparent) 0, color-mix(in srgb, var(--col-ink) 50%, transparent) 65%, color-mix(in srgb, var(--col-ink) 30%, transparent) 100%);
 	}
 .cta-band--image .cta-band__inner {
 	position: relative;
 	z-index: 1;
 }
 body.theme-fitness .cta-band__media::after {
-	background: linear-gradient(90deg, rgb(6 32 59 / 0.85) 0, rgb(6 32 59 / 0.5) 65%, rgb(6 32 59 / 0.3) 100%);
+	background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 85%, transparent) 0, color-mix(in srgb, var(--col-ink) 50%, transparent) 65%, color-mix(in srgb, var(--col-ink) 30%, transparent) 100%);
 }
 /* With a brush edge at the top, the photo itself reaches up into the edge zone
    and is masked by the brush shape (no separate coloured edge). The mask lives on
@@ -2696,7 +2673,7 @@ body.theme-fitness .cta-band__media::after {
 .cta-band--image.brush-top .cta-band__media {
 	top: calc(1px - var(--edge-height));
 	transform: scaleY(-1);
-	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(#000, #000) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
+	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(var(--col-black), var(--col-black)) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
 }
 .cta-band__media-inner {
 	position: absolute;
@@ -2765,7 +2742,7 @@ body.theme-fitness .cta-band__media::after {
 		}
 
 :is(.faq__item summary):focus-visible {
-			outline: 3px solid var(--col-accent);
+			outline: 3px solid var(--focus-ring);
 			outline-offset: 2px;
 		}
 
@@ -2878,7 +2855,7 @@ body.theme-fitness .cta-band__media::after {
 	border-top: 1px solid color-mix(in srgb, var(--col-brand-line) 50%, transparent);
 }
 .hikes-list__item:has(a:focus-visible) {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: -3px;
 	}
 .hikes-list__item:hover .hikes-list__link {
@@ -2899,8 +2876,6 @@ body.theme-fitness .cta-band__media::after {
 .hikes-list__mon {
 	font-size: var(--fs-small);
 	font-weight: var(--fw-bold);
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
 }
 .hikes-list__day {
 	margin-block: 0.1em 0.05em;
@@ -2939,12 +2914,11 @@ body.theme-fitness .cta-band__media::after {
 	font-size: var(--fs-small);
 	color: var(--col-brand-mid);
 }
-/* time · price · place on one line, the dots drawn here so phones can stack the parts instead */
-.hikes-list__time + .hikes-list__price::before,
-.hikes-list__time + .hikes-list__where::before,
-.hikes-list__price + .hikes-list__where::before {
-	content: " · ";
-	font-weight: var(--fw-300);
+/* time, price and place on one line, spaced apart; phones stack the parts instead */
+.hikes-list__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--space-3);
 }
 /* The labels and the long date are for phones; wider screens keep the date column and one line. */
 .hikes-list__label,
@@ -3083,10 +3057,6 @@ body.theme-fitness .cta-band__media::after {
 	.hikes-list__price {
 		order: 7;
 	}
-	.hikes-list__price::before,
-	.hikes-list__where::before {
-		content: none !important;
-	}
 	.hikes-list__label {
 		display: inline;
 		font-weight: var(--fw-bold);
@@ -3197,7 +3167,7 @@ body.theme-fitness .cta-band__media::after {
 		border-color: var(--col-accent);
 	}
 .latest-news__chip:focus-visible {
-		outline: 3px solid var(--col-ink);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 3px;
 	}
 
@@ -3219,7 +3189,7 @@ body.theme-fitness .cta-band__media::after {
 	/* Keyboard focus lands on the title link, so ring the whole card */
 }
 .latest-news__card:has(a:focus-visible) {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 6px;
 	}
 
@@ -3233,7 +3203,7 @@ body.theme-fitness .cta-band__media::after {
 	position: relative;
 	aspect-ratio: 3 / 2;
 	background: var(--col-tint);
-	box-shadow: 0 6px 18px rgb(31 40 39 / 0.18);
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--col-ink) 18%, transparent);
 	transition: rotate 300ms ease;
 
 	/* Filled absolutely so a short or wide photo can never shrink the box */
@@ -3401,7 +3371,7 @@ body.theme-fitness .cta-band__media::after {
 		color: var(--col-ink);
 	}
 :is(.newsletter-band__form .form-control):focus-visible {
-			outline: 3px solid var(--col-accent);
+			outline: 3px solid var(--focus-ring);
 			outline-offset: 2px;
 		}
 .newsletter-band__form .form-check {
@@ -3490,10 +3460,10 @@ body.theme-fitness .cta-band__media::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(90deg, rgb(31 40 39 / 0.85) 0, rgb(31 40 39 / 0.45) 60%, rgb(31 40 39 / 0.2) 100%);
+		background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 85%, transparent) 0, color-mix(in srgb, var(--col-ink) 45%, transparent) 60%, color-mix(in srgb, var(--col-ink) 20%, transparent) 100%);
 	}
 body.theme-fitness .page-hero--image .page-hero__media::after {
-	background: linear-gradient(90deg, rgb(6 32 59 / 0.88) 0, rgb(6 32 59 / 0.5) 60%, rgb(6 32 59 / 0.2) 100%);
+	background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 88%, transparent) 0, color-mix(in srgb, var(--col-ink) 50%, transparent) 60%, color-mix(in srgb, var(--col-ink) 20%, transparent) 100%);
 }
 
 /* Deeper than other blocks: more room under the copy, before the brush edge */
@@ -3679,7 +3649,7 @@ body.single-product .page-hero h1 {
 	}
 .pullquote__figure figcaption span {
 		font-size: var(--fs-small);
-		opacity: 0.8;
+		opacity: 0.9;
 	}
 [data-surface="brand"] .pullquote__figure::before {
 	color: var(--col-accent);
@@ -3703,7 +3673,7 @@ body.single-product .page-hero h1 {
 		display: none;
 	}
 .pullquote-slider__track:focus-visible {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 4px;
 	}
 .pullquote-slider__slide {
@@ -3741,7 +3711,7 @@ body.single-product .page-hero h1 {
 		color: var(--col-ink);
 	}
 .pullquote-slider__btn:focus-visible {
-		outline: 3px solid var(--col-ink);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 3px;
 	}
 .pullquote-slider__count {
@@ -3767,16 +3737,16 @@ body.single-product .page-hero h1 {
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
-	background: #1f2827;
+	background: var(--col-ink);
 }
 .pullquote__media::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: rgb(31 40 39 / 0.72);
+		background: color-mix(in srgb, var(--col-ink) 72%, transparent);
 	}
 body.theme-fitness .pullquote__media::after {
-	background: rgb(6 32 59 / 0.75);
+	background: color-mix(in srgb, var(--col-ink) 75%, transparent);
 }
 .pullquote__media-inner {
 	position: absolute;
@@ -3797,7 +3767,7 @@ body.theme-fitness .pullquote__media::after {
 .pullquote--image.brush-top .pullquote__media {
 	top: calc(1px - var(--edge-height));
 	transform: scaleY(-1);
-	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(#000, #000) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
+	mask: url("../img/brush/brush-edge.svg?v=8") center bottom / 100% var(--edge-height) no-repeat, linear-gradient(var(--col-black), var(--col-black)) center top / 100% calc(100% - var(--edge-height) + 1px) no-repeat;
 }
 .pullquote--image.brush-top .pullquote__media-inner {
 	transform: scaleY(-1);
@@ -3894,7 +3864,7 @@ body.theme-fitness .pullquote__media::after {
 	padding: 0;
 	overflow: hidden;
 	background: var(--col-brand);
-	box-shadow: 0 6px 18px rgb(31 40 39 / 0.18);
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--col-ink) 18%, transparent);
 	cursor: pointer;
 }
 
@@ -3913,7 +3883,7 @@ body.theme-fitness .pullquote__media::after {
 	translate: -50% -50%;
 	border-radius: 50%;
 	background: var(--col-white);
-	box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+	box-shadow: 0 4px 14px color-mix(in srgb, var(--col-black) 30%, transparent);
 	transition: scale var(--transition);
 }
 
@@ -3939,7 +3909,7 @@ body.theme-fitness .pullquote__media::after {
 	outline: none;
 }
 .video-facade:focus-visible .video-facade__play {
-	outline: 3px solid var(--col-accent);
+	outline: 3px solid var(--focus-ring);
 	outline-offset: 4px;
 }
 
@@ -3953,7 +3923,7 @@ body.theme-fitness .pullquote__media::after {
 	background: var(--col-black);
 }
 .video-modal::backdrop {
-		background: rgb(0 0 0 / 0.8);
+		background: color-mix(in srgb, var(--col-black) 80%, transparent);
 	}
 
 .video-modal__inner {
@@ -4020,12 +3990,14 @@ body.theme-fitness .pullquote__media::after {
 	display: block;
 	color: var(--col-white);
 	text-decoration: none;
+
+	transition: transform 200ms ease;
 }
-.tile-links__tile:hover img {
-		transform: scale(1.04);
+.tile-links__tile:hover {
+		transform: translateY(-3px);
 	}
 .tile-links__tile:focus-visible {
-		outline: 3px solid var(--col-accent);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 4px;
 	}
 /* Square-edged photo on an inner frame, so the focus outline on the link isn't clipped. */
@@ -4039,13 +4011,12 @@ body.theme-fitness .pullquote__media::after {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 400ms ease;
 	}
 .tile-links__frame::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(180deg, transparent 40%, rgb(31 40 39 / 0.85));
+		background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--col-ink) 85%, transparent));
 	}
 .tile-links__title {
 	position: absolute;
@@ -4056,8 +4027,11 @@ body.theme-fitness .pullquote__media::after {
 	line-height: 1.04;
 }
 @media (prefers-reduced-motion: reduce) {
-	.tile-links__frame img {
+	.tile-links__tile {
 		transition: none;
+	}
+	.tile-links__tile:hover {
+		transform: none;
 	}
 }
 

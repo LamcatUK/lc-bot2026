@@ -31,11 +31,11 @@
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(90deg, rgb(31 40 39 / 0.85) 0, rgb(31 40 39 / 0.45) 60%, rgb(31 40 39 / 0.2) 100%);
+		background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 85%, transparent) 0, color-mix(in srgb, var(--col-ink) 45%, transparent) 60%, color-mix(in srgb, var(--col-ink) 20%, transparent) 100%);
 	}
 }
 body.theme-fitness .page-hero--image .page-hero__media::after {
-	background: linear-gradient(90deg, rgb(6 32 59 / 0.88) 0, rgb(6 32 59 / 0.5) 60%, rgb(6 32 59 / 0.2) 100%);
+	background: linear-gradient(90deg, color-mix(in srgb, var(--col-ink) 88%, transparent) 0, color-mix(in srgb, var(--col-ink) 50%, transparent) 60%, color-mix(in srgb, var(--col-ink) 20%, transparent) 100%);
 }
 
 /* Deeper than other blocks: more room under the copy, before the brush edge */

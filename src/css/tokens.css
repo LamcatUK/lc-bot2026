@@ -12,6 +12,7 @@
 	   semantic tokens below via body.theme-fitness (not a second ramp name). */
   --col-white: #ffffff;
   --col-black: #000000;
+  --col-danger: #b00020; /* errors and sold out */
 
   --col-forest-900: #1f2827;
   --col-forest-700: #303c3b;
@@ -21,7 +22,7 @@
   --col-sage: #e1e5da;
   --col-olive-900: #353e09; /* sampled from Simone's darker-green header mock-up */
   --col-mist: #f3f7f4;
-  --col-lime-700: #6b7d0e;
+  --col-lime-700: #586809;
   --col-lime-500: #b3cc1c;
   --col-lime-300: #dfe98c;
   --col-lime-200: #e8efae;
@@ -43,6 +44,7 @@
   --col-ink: var(--col-forest-900);
   --col-brand: var(--col-forest-700);
   --col-deep: var(--col-olive-900); /* header and footer only */
+  --focus-ring: var(--col-deep); /* the keyboard focus ring: dark on light bands, white on dark ones (see typography.css) */
   --col-brand-mid: var(--col-forest-500);
   --col-brand-line: var(--col-forest-300);
   --col-tint: var(--col-sage);

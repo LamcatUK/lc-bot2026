@@ -27,20 +27,20 @@ select {
 	display: block;
 	width: 100%;
 	padding: var(--space-2);
-	border: 1px solid var(--col-brand-line);
+	border: 1px solid color-mix(in srgb, var(--col-brand-mid) 70%, var(--col-white));
 	border-radius: var(--radius-sm);
 	background-color: var(--col-white);
 	color: var(--col-body);
 
 	&:focus-visible {
-		outline: 2px solid var(--col-primary);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 1px;
 	}
 }
 
 .btn {
 	display: inline-block;
-	padding: 0.8em 1.6em;
+	padding: 0.72em 1.6em;
 	border: 2px solid var(--col-accent);
 	border-radius: 999px;
 	background-color: var(--col-accent);
@@ -58,9 +58,13 @@ select {
 	}
 
 	&:focus-visible {
-		outline: 3px solid var(--col-ink);
+		outline: 3px solid var(--focus-ring);
 		outline-offset: 3px;
 	}
+}
+
+.btn:active {
+	transform: translateY(1px);
 }
 
 .btn:disabled,

@@ -88,7 +88,7 @@
 
 		&:focus-visible {
 			border-color: var(--col-brand);
-			outline: 3px solid var(--col-accent);
+			outline: 3px solid var(--focus-ring);
 			outline-offset: 1px;
 		}
 	}
@@ -118,7 +118,7 @@
 	& .wpcf7-not-valid-tip {
 		margin-top: 0.3rem;
 		font-size: var(--fs-small);
-		color: #b00020;
+		color: var(--col-danger);
 	}
 	/* CF7's own stylesheet is switched off, so this does what it did: no message box
 	   until there is a message. It is empty and in the "init" state until a submit. */
@@ -129,7 +129,7 @@
 	& .wpcf7-response-output {
 		margin: 0;
 		padding: 0.8em 1em;
-		border: 2px solid var(--col-brand-line);
+		border: 2px solid color-mix(in srgb, var(--col-brand-mid) 70%, var(--col-white));
 		border-radius: 0.75rem;
 		font-size: var(--fs-small);
 	}
