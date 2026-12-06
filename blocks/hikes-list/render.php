@@ -56,17 +56,17 @@ foreach ( $hikes as $product ) {
 							<div class="hikes-list__body">
 								<h4><a class="hikes-list__link" href="<?php echo esc_url( get_permalink( $product->get_id() ) ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h4>
 								<p class="hikes-list__meta">
-									<span class="visually-hidden"><?php echo esc_html( $facts['date'] ); ?>. </span>
-									<?php
-									$bits = array_filter(
-										array(
-											esc_html( $facts['time'] ),
-											'<span class="hikes-list__price">' . wp_kses_post( $product->get_price_html() ) . '</span>',
-											esc_html( $facts['location'] ),
-										)
-									);
-									echo wp_kses_post( implode( ' · ', $bits ) );
-									?>
+									<span class="hikes-list__sr-date visually-hidden"><?php echo esc_html( $facts['date'] ); ?>. </span>
+									<span class="hikes-list__fulldate"><?php echo esc_html( wp_date( 'l jS F', $facts['ts'] ) ); ?></span>
+									<?php if ( $facts['time'] ) { ?>
+										<span class="hikes-list__time"><span class="hikes-list__label">Start time: </span><?php echo esc_html( $facts['time'] ); ?></span>
+									<?php } ?>
+									<?php if ( $product->get_price_html() ) { ?>
+										<span class="hikes-list__price"><span class="hikes-list__label">Fee: </span><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
+									<?php } ?>
+									<?php if ( $facts['location'] ) { ?>
+										<span class="hikes-list__where"><span class="hikes-list__label">Starting from: </span><?php echo esc_html( $facts['location'] ); ?></span>
+									<?php } ?>
 								</p>
 								<?php if ( $product->get_short_description() ) { ?>
 									<div class="hikes-list__desc"><?php echo wp_kses_post( wp_trim_words( wp_strip_all_tags( $product->get_short_description() ), 24 ) ); ?></div>
@@ -81,6 +81,7 @@ foreach ( $hikes as $product ) {
 									<?php } ?>
 								</div>
 							<?php } ?>
+							<span class="hikes-list__go" aria-hidden="true">Find out more <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
 						</li>
 					<?php } ?>
 				</ul>

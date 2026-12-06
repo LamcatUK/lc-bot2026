@@ -8,7 +8,7 @@
 		margin: 0 0 var(--space-2);
 		font-family: var(--font-family-base);
 		font-size: var(--fs-lead);
-		font-weight: var(--fw-700);
+		font-weight: var(--fw-bold);
 		letter-spacing: 0;
 	}
 }
@@ -34,7 +34,7 @@
 	align-items: start;
 	max-width: none;
 	padding-block: var(--space-4);
-	border-top: 1px solid var(--col-brand-line);
+	border-top: 1px solid color-mix(in srgb, var(--col-brand-line) 50%, transparent);
 
 	&:has(a:focus-visible) {
 		outline: 3px solid var(--col-accent);
@@ -58,7 +58,7 @@
 .hikes-list__dow,
 .hikes-list__mon {
 	font-size: var(--fs-small);
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
 }
@@ -97,8 +97,21 @@
 	}
 }
 .hikes-list__meta {
+	max-width: none;
 	font-size: var(--fs-small);
 	color: var(--col-brand-mid);
+}
+/* time · price · place on one line, the dots drawn here so phones can stack the parts instead */
+.hikes-list__time + .hikes-list__price::before,
+.hikes-list__time + .hikes-list__where::before,
+.hikes-list__price + .hikes-list__where::before {
+	content: " · ";
+	font-weight: var(--fw-300);
+}
+/* The labels and the long date are for phones; wider screens keep the date column and one line. */
+.hikes-list__label,
+.hikes-list__fulldate {
+	display: none;
 }
 .hikes-list__desc {
 	margin-top: var(--space-1);
@@ -112,14 +125,14 @@
 	gap: var(--space-2) var(--space-3);
 }
 .hikes-list__price {
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 }
 .hikes-list__tag {
 	padding: 0.2em 0.8em;
 	border-radius: 999px;
 	background: var(--col-wash);
 	font-size: var(--fs-small);
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 }
 .hikes-list__tag--sold {
 	background: var(--col-ink);
@@ -133,7 +146,7 @@
 	& h3 {
 		font-family: var(--font-family-base);
 		font-size: var(--fs-lead);
-		font-weight: var(--fw-700);
+		font-weight: var(--fw-bold);
 		letter-spacing: 0;
 	}
 	& ul {
@@ -154,11 +167,108 @@
 .hikes-list__past-date {
 	flex: none;
 	min-width: 6.5rem;
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 }
 
 .hikes-list__more {
 	margin-top: var(--space-5);
+}
+
+/* "Find out more" is decoration: the title's link already covers the whole row. Phones only. */
+.hikes-list__go {
+	display: none;
+}
+
+/* Phones, laid out like a plain listing: photo (16:9), the long date, title, description, then
+   the labelled details, with "Find out more" closing the hike on the right. */
+@media (max-width: 699px) {
+	.hikes-list__item {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+	.hikes-list__date,
+	.hikes-list__sr-date {
+		display: none; /* the long date below replaces both */
+	}
+	.hikes-list__meta {
+		display: contents; /* its parts become grid items, placed by order */
+		font-size: inherit;
+		color: var(--col-ink);
+	}
+	.hikes-list__body {
+		display: contents; /* so the title, description and details can be ordered */
+
+		& h4 {
+			order: 3;
+			margin: 0 0 var(--space-2);
+		}
+		& p {
+			max-width: none;
+		}
+	}
+	.hikes-list--images .hikes-list__thumb {
+		display: block;
+		order: 1;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		margin-bottom: var(--space-3);
+
+		& img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+	.hikes-list__desc {
+		order: 4;
+		margin: 0 0 var(--space-3);
+	}
+	.hikes-list__fulldate,
+	.hikes-list__where,
+	.hikes-list__time,
+	.hikes-list__price {
+		display: block;
+		line-height: 1.5;
+	}
+	.hikes-list__fulldate {
+		order: 2;
+		font-weight: var(--fw-bold);
+		color: var(--col-brand-mid);
+		margin-bottom: 0.25rem;
+	}
+	.hikes-list__where {
+		order: 5;
+	}
+	.hikes-list__time {
+		order: 6;
+	}
+	.hikes-list__price {
+		order: 7;
+	}
+	.hikes-list__price::before,
+	.hikes-list__where::before {
+		content: none !important;
+	}
+	.hikes-list__label {
+		display: inline;
+		font-weight: var(--fw-bold);
+	}
+	.hikes-list__side {
+		order: 8;
+		margin-top: var(--space-2);
+	}
+	.hikes-list__go {
+		order: 9;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.4em;
+		margin-top: var(--space-3);
+		font-size: var(--fs-small);
+		font-weight: var(--fw-bold);
+		color: var(--col-accent-text);
+	}
 }
 
 /* Each hike's featured photo, in the brush mask, on wider screens only. */
@@ -179,7 +289,7 @@
 		align-self: stretch;
 		position: relative;
 		min-height: 7rem;
-		margin-block: calc(var(--space-4) * -1);
+		margin-block: calc(var(--space-4) * -1 + 0.25rem);
 		overflow: hidden;
 
 		/* Taken out of the flow so the photo's own shape never sets the row height */

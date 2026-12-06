@@ -62,7 +62,7 @@
 .fw-col-body-bg { font-weight: var(--col-surface); }
 .fw-font-family-base { font-weight: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .fw-font-family-display { font-weight: "Lemonado", "Montserrat", system-ui, sans-serif; }
-.fw-fs-base { font-weight: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); }
+.fw-fs-base { font-weight: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); }
 .fw-fs-lead { font-weight: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); }
 .fw-fs-h1 { font-weight: clamp(2.8rem, 1.8rem + 4vw, 5rem); }
 .fw-fs-h2 { font-weight: clamp(2.2rem, 1.6rem + 2.4vw, 3.5rem); }
@@ -71,12 +71,13 @@
 .fw-fs-h5 { font-weight: 1.1rem; }
 .fw-fs-h6 { font-weight: 1rem; }
 .fw-fs-small { font-weight: 0.875rem; }
+.fw-fw-300 { font-weight: 300; }
 .fw-fw-400 { font-weight: 400; }
 .fw-fw-600 { font-weight: 600; }
 .fw-fw-700 { font-weight: 700; }
-.fw-fw-normal { font-weight: var(--fw-400); }
-.fw-fw-semibold { font-weight: var(--fw-600); }
-.fw-fw-bold { font-weight: var(--fw-700); }
+.fw-fw-normal { font-weight: var(--fw-300); }
+.fw-fw-semibold { font-weight: var(--fw-bold); }
+.fw-fw-bold { font-weight: 500; }
 .fw-line-height-base { font-weight: 1.7; }
 .fw-line-height-heading { font-weight: 1.04; }
 .fw-measure { font-weight: 62ch; }
@@ -93,7 +94,7 @@
 .fw-shadow-lg { font-weight: 0 8px 24px rgb(0 0 0 / 0.12); }
 .fw-transition { font-weight: 150ms ease-in-out; }
 .fw-container-max-width { font-weight: 1320px; }
-.fw-container-padding { font-weight: var(--space-3); }
+.fw-container-padding { font-weight: 2rem; }
 .fw-grid-columns { font-weight: 12; }
 .fw-grid-gutter { font-weight: var(--space-3); }
 .fw-grid-min { font-weight: 16rem; }

@@ -60,7 +60,7 @@
 .footer__heading {
 	font-family: var(--font-family-base);
 	font-size: var(--fs-base);
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 	color: var(--col-accent);
 	margin-bottom: var(--space-2);
 }

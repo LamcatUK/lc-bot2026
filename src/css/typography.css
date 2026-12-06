@@ -1,15 +1,9 @@
 @font-face {
 	font-family: "Montserrat";
-	font-weight: 400;
+	/* One variable file covers every weight, so a weight can be set to any value from 100 to 900 */
+	font-weight: 100 900;
 	font-display: swap;
-	src: url("../fonts/montserrat-400.woff2") format("woff2");
-}
-@font-face {
-	font-family: "Montserrat";
-	/* One semibold file serves 600 and 700, so bold text is lighter than the standard bold */
-	font-weight: 600 700;
-	font-display: swap;
-	src: url("../fonts/montserrat-600.woff2") format("woff2");
+	src: url("../fonts/montserrat-variable.woff2") format("woff2");
 }
 @font-face {
 	font-family: "Lemonado";
@@ -35,7 +29,7 @@ h3 {
 h4,
 h5,
 h6 {
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 	line-height: 1.25;
 }
 
@@ -134,7 +128,7 @@ a {
    block with its own brush edge (the hero). The brush itself marks the break, so
    the block below it needs less top padding. */
 .section:has(+ .brush-top),
-.section.brush-edge { padding-bottom: calc(var(--section-pad) * 0.5 + var(--edge-overlap)); }
+.section.brush-edge { padding-bottom: calc(var(--section-pad) * 1 + var(--edge-overlap)); }
 .section.brush-top { padding-top: calc(var(--section-pad) * 0.4); }
 .brush-edge + .section { padding-top: calc(var(--section-pad) * 0.6); }
 /* Per-block spacing choices (Space above / Space below in the editor) */

@@ -16,7 +16,7 @@
 	& h4 {
 		font-family: var(--font-family-base);
 		font-size: var(--fs-lead);
-		font-weight: var(--fw-700);
+		font-weight: var(--fw-bold);
 		line-height: 1.25;
 		letter-spacing: 0;
 	}

@@ -22,7 +22,7 @@
 	border: 2px solid var(--col-brand-line);
 	border-radius: 999px;
 	color: inherit;
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 	text-decoration: none;
 	transition: background-color var(--transition), border-color var(--transition);
 
@@ -193,7 +193,7 @@
 	}
 	& .current {
 		background: var(--col-accent);
-		font-weight: var(--fw-700);
+		font-weight: var(--fw-bold);
 	}
 }
 

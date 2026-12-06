@@ -45,7 +45,7 @@ select {
 	border-radius: 999px;
 	background-color: var(--col-accent);
 	color: var(--col-ink);
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 	line-height: 1.2;
 	text-decoration: none;
 	cursor: pointer;

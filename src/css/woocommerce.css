@@ -46,7 +46,7 @@
 		border-bottom: 1px solid var(--col-brand-line);
 	}
 	& dt {
-		font-weight: var(--fw-700);
+		font-weight: var(--fw-bold);
 	}
 	& dd {
 		margin: 0;
@@ -62,7 +62,7 @@
 }
 .hike__stock {
 	margin: 0 0 var(--space-2);
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 }
 .hike__stock--sold {
 	color: #b00020;
@@ -92,7 +92,7 @@
 		color: var(--col-ink);
 		font-family: inherit;
 		font-size: inherit;
-		font-weight: var(--fw-700);
+		font-weight: var(--fw-bold);
 		line-height: 1.2;
 		cursor: pointer;
 
@@ -125,7 +125,7 @@
 		color: var(--col-ink);
 		font-family: inherit;
 		font-size: inherit;
-		font-weight: var(--fw-700);
+		font-weight: var(--fw-bold);
 		line-height: 1.2;
 		text-decoration: none;
 		cursor: pointer;
@@ -137,7 +137,7 @@
 		}
 	}
 	& label {
-		font-weight: var(--fw-700);
+		font-weight: var(--fw-bold);
 	}
 	& .required {
 		color: #b00020;
@@ -160,7 +160,7 @@
 }
 .hike__calendar-title {
 	margin: 0 0 0.4em;
-	font-weight: 700;
+	font-weight: var(--fw-bold);
 }
 .hike__map {
 	margin-top: var(--space-5, 3rem);

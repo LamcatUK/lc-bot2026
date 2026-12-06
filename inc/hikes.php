@@ -55,6 +55,20 @@ function lc_bot2026_upcoming_hikes( $categories = array(), $limit = 0, $past = f
 }
 
 /**
+ * A time of day from FooEvents' 24-hour hour and minute, shown on a 12-hour clock
+ * with a space and am or pm: "9:45 am", "2:15 pm".
+ *
+ * @param string $hour Hour, 0 to 23.
+ * @param string $min  Minutes, 00 to 59.
+ * @return string
+ */
+function lc_bot2026_clock( $hour, $min ) {
+	$t = mktime( (int) $hour, (int) $min, 0, 1, 1, 2000 );
+
+	return gmdate( 'g:i', $t ) . "\u{00A0}" . gmdate( 'a', $t ); // a non-breaking space, so the am or pm never wraps onto its own line.
+}
+
+/**
  * The facts about a hike, read from FooEvents' meta.
  *
  * @param WC_Product $product Hike product.
@@ -70,9 +84,9 @@ function lc_bot2026_hike_facts( $product ) {
 	$time  = '';
 	$end   = '';
 	if ( '' !== $hour && '00' !== $hour ) {
-		$time = $hour . ':' . ( '' !== $min ? $min : '00' );
+		$time = lc_bot2026_clock( $hour, $min );
 		if ( '' !== $endh && '00' !== $endh ) {
-			$end = $endh . ':' . ( '' !== $endm ? $endm : '00' );
+			$end = lc_bot2026_clock( $endh, $endm );
 		}
 	}
 	$left   = $product->managing_stock() ? $product->get_stock_quantity() : null;

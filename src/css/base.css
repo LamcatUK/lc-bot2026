@@ -14,10 +14,16 @@ body {
 	margin: 0;
 	font-family: var(--font-family-base);
 	font-size: var(--fs-base);
-	font-weight: var(--fw-400);
+	font-weight: var(--fw-300);
 	line-height: var(--line-height-base);
 	color: var(--col-body);
 	background-color: var(--col-body-bg);
+}
+
+strong,
+b,
+th {
+	font-weight: var(--fw-bold); /* the browser default is only one step above the 300 body weight */
 }
 
 h1,
@@ -27,7 +33,7 @@ h4,
 h5,
 h6 {
 	margin: 0 0 var(--space-3);
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 	line-height: var(--line-height-heading);
 }
 

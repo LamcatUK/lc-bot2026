@@ -110,7 +110,7 @@
 .pullquote-slider__count {
 	min-width: 4.5ch;
 	text-align: center;
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 	font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: reduce) {

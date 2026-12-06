@@ -54,6 +54,12 @@
           "origin": "theme"
         },
         {
+          "name": "olive-900",
+          "slug": "olive-900",
+          "color": "#353e09",
+          "origin": "theme"
+        },
+        {
           "name": "mist",
           "slug": "mist",
           "color": "#f3f7f4",
@@ -126,6 +132,12 @@
           "origin": "theme"
         },
         {
+          "name": "sand",
+          "slug": "sand",
+          "color": "#f3eee3",
+          "origin": "theme"
+        },
+        {
           "name": "pink-700",
           "slug": "pink-700",
           "color": "#b0178f",
@@ -156,7 +168,7 @@
         {
           "name": "base",
           "slug": "base",
-          "size": "clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)"
+          "size": "clamp(1.0625rem, 1rem + 0.2vw, 1.125rem)"
         },
         {
           "name": "lead",

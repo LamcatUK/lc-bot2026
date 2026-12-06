@@ -241,7 +241,7 @@
 	background: var(--col-accent);
 	color: var(--col-ink);
 	font-size: 0.75rem;
-	font-weight: var(--fw-700);
+	font-weight: var(--fw-bold);
 	line-height: 1;
 }
 @media (min-width: 992px) {
