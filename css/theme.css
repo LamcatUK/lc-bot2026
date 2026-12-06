@@ -1065,7 +1065,7 @@ select {
 	display: block;
 	width: 100%;
 	padding: var(--space-2);
-	border: 1px solid color-mix(in srgb, var(--col-brand-mid) 70%, var(--col-white));
+	border: 1px solid var(--col-brand-mid);
 	border-radius: var(--radius-sm);
 	background-color: var(--col-white);
 	color: var(--col-body);
@@ -2607,7 +2607,7 @@ html.lenis body {
 .contact__form .wpcf7-response-output {
 		margin: 0;
 		padding: 0.8em 1em;
-		border: 2px solid color-mix(in srgb, var(--col-brand-mid) 70%, var(--col-white));
+		border: 2px solid var(--col-brand-mid);
 		border-radius: 0.75rem;
 		font-size: var(--fs-small);
 	}
