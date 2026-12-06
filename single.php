@@ -31,6 +31,9 @@ while ( have_posts() ) {
 	?>
 	<article <?php post_class( 'post section' ); ?>>
 		<div class="container post__body">
+			<?php if ( false !== stripos( get_the_title(), 'self-guided' ) ) { ?>
+				<p class="post__print"><button type="button" class="btn" data-print hidden>Print this walk</button></p>
+			<?php } ?>
 			<?php the_content(); ?>
 			<?php
 			$topics = get_the_category();

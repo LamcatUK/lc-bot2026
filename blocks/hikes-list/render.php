@@ -12,7 +12,8 @@ if ( ! function_exists( 'lc_bot2026_upcoming_hikes' ) ) {
 	return;
 }
 $category = sanitize_title( $attributes['category'] ?? '' );
-$hikes    = lc_bot2026_upcoming_hikes( $category ? array( $category ) : array(), (int) ( $attributes['count'] ?? 0 ) );
+$past_only = ! empty( $attributes['pastOnly'] );
+$hikes    = $past_only ? array() : lc_bot2026_upcoming_hikes( $category ? array( $category ) : array(), (int) ( $attributes['count'] ?? 0 ) );
 $surface  = lc_bot2026_surface( $attributes['surface'] ?? 'surface' );
 $images   = ! isset( $attributes['showImages'] ) || ! empty( $attributes['showImages'] );
 $groups   = array();
@@ -29,7 +30,7 @@ foreach ( $hikes as $product ) {
 		<?php if ( ! empty( $attributes['title'] ) ) { ?>
 			<h2><?php echo esc_html( $attributes['title'] ); ?></h2>
 		<?php } ?>
-		<?php if ( ! $groups ) { ?>
+		<?php if ( ! $groups && ! $past_only ) { ?>
 			<p class="hikes-list__empty lead">No hikes are listed just now. New dates are added regularly, so check back soon or sign up to the newsletter to hear first.</p>
 		<?php } ?>
 		<?php foreach ( $groups as $month => $rows ) { ?>
@@ -88,11 +89,14 @@ foreach ( $hikes as $product ) {
 			</div>
 		<?php } ?>
 		<?php
-		$previous = ! empty( $attributes['showPast'] ) ? lc_bot2026_upcoming_hikes( $category ? array( $category ) : array(), max( 1, (int) ( $attributes['pastCount'] ?? 6 ) ), true ) : array();
+		$past_count = $past_only ? 0 : max( 1, (int) ( $attributes['pastCount'] ?? 6 ) );
+		$previous   = ( $past_only || ! empty( $attributes['showPast'] ) ) ? lc_bot2026_upcoming_hikes( $category ? array( $category ) : array(), $past_count, true ) : array();
 		if ( $previous ) {
 			?>
-			<div class="hikes-list__past">
-				<h3>Previous hikes</h3>
+			<div class="hikes-list__past<?php echo $past_only ? ' hikes-list__past--only' : ''; ?>">
+				<?php if ( ! $past_only ) { ?>
+					<h3>Previous hikes</h3>
+				<?php } ?>
 				<ul>
 					<?php
 					foreach ( $previous as $product ) {
@@ -107,7 +111,12 @@ foreach ( $hikes as $product ) {
 						</li>
 					<?php } ?>
 				</ul>
+				<?php if ( ! $past_only && ! empty( $attributes['pastUrl'] ) ) { ?>
+					<p class="hikes-list__past-more"><a href="<?php echo esc_url( $attributes['pastUrl'] ); ?>">See all previous hikes</a></p>
+				<?php } ?>
 			</div>
+		<?php } elseif ( $past_only ) { ?>
+			<p class="hikes-list__empty lead">No previous hikes are listed yet.</p>
 		<?php } ?>
 		<?php if ( ! empty( $attributes['seeAllUrl'] ) ) { ?>
 			<p class="hikes-list__more"><?php lc_bot2026_link( $attributes['seeAllText'] ?: 'See all hikes', $attributes['seeAllUrl'], 'btn' ); ?></p>

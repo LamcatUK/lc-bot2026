@@ -488,6 +488,36 @@
 	  root.classList.add('js-motion-ready');
 	}
 
+	/**
+	 * "Print this walk" buttons. They are rendered hidden, because printing needs
+	 * JavaScript; this shows them and wires them to the browser's print dialogue.
+	 */
+	function initPrintButtons() {
+	  document.querySelectorAll('[data-print]').forEach(button => {
+	    button.hidden = false;
+	    button.addEventListener('click', () => window.print());
+	  });
+	}
+
+	/**
+	 * Links to other websites open in a new tab and say so to screen readers.
+	 * Links within this site, mail and phone links, and anything already marked
+	 * with a target are left alone.
+	 */
+	function initExternalLinks() {
+	  document.querySelectorAll('main a[href^="http"], #footer a[href^="http"]').forEach(link => {
+	    if (link.target || link.hostname === window.location.hostname) return;
+	    link.target = '_blank';
+	    link.rel = [...new Set([...link.rel.split(' ').filter(Boolean), 'noopener', 'noreferrer'])].join(' ');
+	    if (!link.querySelector('.visually-hidden') && !/opens in a new tab/i.test(link.getAttribute('aria-label') || '')) {
+	      const note = document.createElement('span');
+	      note.className = 'visually-hidden';
+	      note.textContent = ' (opens in a new tab)';
+	      link.append(note);
+	    }
+	  });
+	}
+
 	document.addEventListener('DOMContentLoaded', () => {
 	  initNavToggle();
 	  initNavDropdowns();
@@ -498,6 +528,8 @@
 	  initCart();
 	  initSmoothScroll();
 	  initMotion();
+	  initPrintButtons();
+	  initExternalLinks();
 	});
 
 })();

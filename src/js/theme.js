@@ -7,6 +7,8 @@ import { initQuoteSliders } from './quote-slider';
 import { initCart } from './cart';
 import { initSmoothScroll } from './smooth-scroll';
 import { initMotion } from './motion';
+import { initPrintButtons } from './print-button';
+import { initExternalLinks } from './external-links';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initNavToggle();
@@ -18,4 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	initCart();
 	initSmoothScroll();
 	initMotion();
+	initPrintButtons();
+	initExternalLinks();
 });

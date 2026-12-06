@@ -102,3 +102,71 @@ function lc_bot2026_thankyou_back() {
 	echo '<p class="order-back"><a class="btn" href="' . esc_url( home_url( '/hikes/' ) ) . '">Back to hikes</a></p>';
 }
 add_action( 'woocommerce_thankyou', 'lc_bot2026_thankyou_back', 99 );
+
+/**
+ * The ways people hear about Back on Track, for the optional checkout question.
+ *
+ * @return string[]
+ */
+function lc_bot2026_heard_options() {
+	return array(
+		'Search engine',
+		'Social media',
+		'Friend or family',
+		'Newsletter',
+		'Another hike or event',
+		'Leaflet or poster',
+		'Other',
+	);
+}
+
+/**
+ * An optional "How did you hear about us?" drop-down after the order notes.
+ *
+ * @param WC_Checkout $checkout The checkout.
+ * @return void
+ */
+function lc_bot2026_heard_field( $checkout ) {
+	$options = array( '' => 'Choose one (optional)' );
+	foreach ( lc_bot2026_heard_options() as $label ) {
+		$options[ $label ] = $label;
+	}
+	woocommerce_form_field(
+		'heard_about',
+		array(
+			'type'     => 'select',
+			'label'    => 'How did you hear about us?',
+			'required' => false,
+			'class'    => array( 'form-row-wide' ),
+			'options'  => $options,
+		),
+		$checkout->get_value( 'heard_about' )
+	);
+}
+add_action( 'woocommerce_after_order_notes', 'lc_bot2026_heard_field' );
+
+/**
+ * Keep the answer on the order, only if it is one of the listed choices.
+ *
+ * @param WC_Order $order The order being created.
+ * @return void
+ */
+function lc_bot2026_heard_save( $order ) {
+	$answer = isset( $_POST['heard_about'] ) ? sanitize_text_field( wp_unslash( $_POST['heard_about'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce checks the nonce on submit.
+	if ( in_array( $answer, lc_bot2026_heard_options(), true ) ) {
+		$order->update_meta_data( '_heard_about', $answer );
+	}
+}
+add_action( 'woocommerce_checkout_create_order', 'lc_bot2026_heard_save' );
+
+/**
+ * @param WC_Order $order The order being shown.
+ * @return void
+ */
+function lc_bot2026_heard_admin( $order ) {
+	$answer = $order->get_meta( '_heard_about' );
+	if ( $answer ) {
+		echo '<p><strong>Heard about us:</strong> ' . esc_html( $answer ) . '</p>';
+	}
+}
+add_action( 'woocommerce_admin_order_data_after_billing_address', 'lc_bot2026_heard_admin' );

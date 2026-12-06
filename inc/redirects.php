@@ -29,7 +29,7 @@ function lc_bot2026_redirect_rules() {
 			'/fitness-community'         => '/',
 			'/hiking'                    => '/hikes/',
 			'/event'                     => '/hikes/',
-			'/previous-events'           => '/hikes/',
+			'/previous-events'           => '/previous-hikes/',
 			'/in-sync-with-nature'       => '/nature-connected/',
 			'/giving-back-to-nature'     => '/nature-connected/',
 			'/blogs'                     => '/hiking-tips/blogs-news/',

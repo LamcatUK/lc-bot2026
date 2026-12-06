@@ -6,7 +6,7 @@ import { store as coreStore } from '@wordpress/core-data';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { brushTop, spaceTop, spaceBottom, title, category, count, seeAllText, seeAllUrl, surface, showImages, showPast, pastCount } = attributes;
+	const { brushTop, spaceTop, spaceBottom, title, category, count, seeAllText, seeAllUrl, surface, showImages, showPast, pastCount, pastUrl, pastOnly } = attributes;
 	const blockProps = useBlockProps( { className: 'container lc-bot2026-editor-block' } );
 	const terms = useSelect( ( select ) => select( coreStore ).getEntityRecords( 'taxonomy', 'product_cat', { per_page: 100, hide_empty: false } ), [] );
 	const options = [ { value: '', label: __( 'All hikes', 'lc-bot2026' ) }, ...( terms || [] ).filter( ( t ) => 'uncategorized' !== t.slug ).map( ( t ) => ( { value: t.slug, label: t.name } ) ) ];
@@ -30,6 +30,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<ToggleControl label={ __( 'Show each hike\'s photo', 'lc-bot2026' ) } help={ __( 'Uses the hike\'s featured image, on wider screens.', 'lc-bot2026' ) } checked={ showImages !== false } onChange={ ( v ) => setAttributes( { showImages: v } ) } />
 			<ToggleControl label={ __( 'List previous hikes underneath', 'lc-bot2026' ) } help={ __( 'A short list of hikes whose date has passed: date, name and place, with no booking link.', 'lc-bot2026' ) } checked={ !! showPast } onChange={ ( v ) => setAttributes( { showPast: v } ) } />
 			{ showPast && <RangeControl label={ __( 'How many previous hikes', 'lc-bot2026' ) } value={ pastCount || 6 } min={ 1 } max={ 24 } onChange={ ( v ) => setAttributes( { pastCount: v } ) } /> }
+			<ToggleControl label={ __( 'Previous hikes only (a page of past hikes)', 'lc-bot2026' ) } help={ __( 'Hides the upcoming list and shows every previous hike, most recent first.', 'lc-bot2026' ) } checked={ !! pastOnly } onChange={ ( v ) => setAttributes( { pastOnly: v } ) } />
+			{ showPast && ! pastOnly && <TextControl type="url" label={ __( 'Link to all previous hikes (optional)', 'lc-bot2026' ) } value={ pastUrl } onChange={ ( v ) => setAttributes( { pastUrl: v } ) } /> }
 			<ToggleControl label={ __( 'Brush edge at the top', 'lc-bot2026' ) } checked={ !! brushTop } onChange={ ( v ) => setAttributes( { brushTop: v } ) } />
 		</EditorBlockShell>
 	);

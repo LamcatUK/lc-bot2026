@@ -656,6 +656,43 @@ main table:not(.shop_table):not(.woocommerce-table) {
 	max-width: 100%;
 	overflow-x: auto;
 }
+
+[data-print][hidden] {
+	display: none;
+}
+
+/* Printed pages (the self-guided walks): the article on its own, black on white */
+@media print {
+	#masthead,
+	#footer,
+	.page-hero,
+	.latest-news,
+	.newsletter-band,
+	.skip-link,
+	[data-print],
+	.post__terms {
+		display: none;
+	}
+	body,
+	.section,
+	.post {
+		background: none;
+		color: #000;
+	}
+	.container {
+		max-width: none;
+		padding-inline: 0;
+	}
+	.post__body a[href^="http"]::after {
+		content: " (" attr(href) ")";
+		font-size: 0.85em;
+		word-break: break-all;
+	}
+	img {
+		max-width: 100%;
+		break-inside: avoid;
+	}
+}
 /*
  * Nav breakpoint: 992px, matching the "lg" breakpoint in
  * src/build/tokens.config.js. CSS custom properties can't be read inside an

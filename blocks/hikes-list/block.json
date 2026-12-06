@@ -18,7 +18,9 @@
 		"surface": { "type": "string", "default": "surface" },
 		"showImages": { "type": "boolean", "default": true },
 		"showPast": { "type": "boolean", "default": false },
-		"pastCount": { "type": "number", "default": 6 }
+		"pastCount": { "type": "number", "default": 6 },
+		"pastUrl": { "type": "string", "default": "" },
+		"pastOnly": { "type": "boolean", "default": false }
 	},
 	"supports": { "anchor": true, "className": true, "align": false },
 	"editorScript": "file:./build/index.js",
