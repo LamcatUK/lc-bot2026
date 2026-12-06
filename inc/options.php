@@ -90,6 +90,13 @@ function lc_bot2026_register_settings_page() {
 			'placeholder' => 'https://...',
 			'description' => 'The address of the other site (Fitness from the Hiking site, and the reverse). Old pages that moved to the other site redirect there. Leave blank to send them to the home page of this site.',
 		),
+		'parq_url'                  => array(
+			'label'       => 'PARQ form address',
+			'type'        => 'url',
+			'section'     => 'lc_bot2026_site',
+			'placeholder' => 'https://...',
+			'description' => 'The online health questionnaire (PARQ) hikers complete before their first hike. When this is filled in, checkout asks them to tick a box confirming they have completed it, with a link here. Leave blank to hide the box.',
+		),
 		'email'                     => array(
 			'label'   => 'Email',
 			'type'    => 'email',

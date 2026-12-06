@@ -38,7 +38,7 @@ while ( have_posts() ) {
 		<div class="container hike__grid">
 			<div class="hike__main">
 				<?php wc_print_notices(); ?>
-				<?php if ( $product->get_short_description() ) { ?>
+				<?php if ( ! $is_hike && $product->get_short_description() ) { // on a hike the description below opens the page; the short one is for the list. ?>
 					<div class="lead"><?php echo wp_kses_post( $product->get_short_description() ); ?></div>
 				<?php } ?>
 				<div class="hike__content text-section__body"><?php the_content(); ?></div>
@@ -60,6 +60,8 @@ while ( have_posts() ) {
 					<p class="hike__stock"><?php echo esc_html( 'Only ' . $facts['left'] . ' places left.' ); ?></p>
 				<?php } elseif ( 'sold-out' === $facts['status'] ) { ?>
 					<p class="hike__stock hike__stock--sold">This hike is sold out.</p>
+				<?php } elseif ( null !== $facts['left'] && $facts['left'] > 0 ) { ?>
+					<p class="hike__stock"><?php echo esc_html( $facts['left'] . ( 1 === (int) $facts['left'] ? ' place' : ' places' ) . ' available.' ); ?></p>
 				<?php } ?>
 				<?php woocommerce_template_single_add_to_cart(); ?>
 				<?php

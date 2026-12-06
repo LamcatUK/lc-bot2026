@@ -1273,6 +1273,11 @@ html.lenis body {
 	line-height: 1;
 	color: var(--col-accent-text);
 }
+.hike__content h2,
+.hike__content h3,
+.hike__map h2 {
+	color: var(--col-deep);
+}
 .hike__stock {
 	margin: 0 0 var(--space-2);
 	font-weight: var(--fw-bold);
