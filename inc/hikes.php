@@ -72,7 +72,7 @@ function lc_bot2026_clock( $hour, $min ) {
  * The facts about a hike, read from FooEvents' meta.
  *
  * @param WC_Product $product Hike product.
- * @return array{ts:int,date:string,time:string,end:string,location:string,status:string,left:int|null}
+ * @return array{ts:int,date:string,time:string,end:string,range:string,location:string,status:string,left:int|null}
  */
 function lc_bot2026_hike_facts( $product ) {
 	$id    = $product->get_id();
@@ -89,6 +89,8 @@ function lc_bot2026_hike_facts( $product ) {
 			$end = lc_bot2026_clock( $endh, $endm );
 		}
 	}
+	// "9:45 am to 12:30 pm" when an end time has been set on the hike; otherwise just the start.
+	$range  = $end ? $time . ' to ' . $end : $time;
 	$left   = $product->managing_stock() ? $product->get_stock_quantity() : null;
 	$status = 'open';
 	if ( ! $product->is_in_stock() ) {
@@ -100,7 +102,8 @@ function lc_bot2026_hike_facts( $product ) {
 		'ts'       => $ts,
 		'date'     => $ts ? wp_date( 'l j F Y', $ts ) : '',
 		'time'     => $time,
-		'end'      => $end, // still saved with the hike, but the public pages show the start time only.
+		'end'      => $end, // blank unless an end time has been set on the hike.
+		'range'    => $range,
 		'location' => (string) get_post_meta( $id, 'WooCommerceEventsLocation', true ),
 		'status'   => $status,
 		'left'     => $left,

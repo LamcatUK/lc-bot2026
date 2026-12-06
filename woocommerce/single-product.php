@@ -18,7 +18,7 @@ while ( have_posts() ) {
 	$is_hike = (bool) $facts['ts'];
 	$cats    = get_the_terms( get_the_ID(), 'product_cat' );
 	$cat     = ( $cats && ! is_wp_error( $cats ) ) ? $cats[0] : null;
-	$intro   = $is_hike ? implode( '<br>', array_map( 'esc_html', array_filter( array( $facts['date'], $facts['time'], $facts['location'] ) ) ) ) : '';
+	$intro   = $is_hike ? implode( '<br>', array_map( 'esc_html', array_filter( array( $facts['date'], $facts['range'], $facts['location'] ) ) ) ) : '';
 
 	echo render_block( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output is escaped in its render.php.
 		array(
@@ -48,7 +48,7 @@ while ( have_posts() ) {
 					<dl class="hike__facts">
 						<div><dt>Date</dt><dd><?php echo esc_html( $facts['date'] ); ?></dd></div>
 						<?php if ( $facts['time'] ) { ?>
-							<div><dt>Time</dt><dd><?php echo esc_html( $facts['time'] ); ?></dd></div>
+							<div><dt>Time</dt><dd><?php echo esc_html( $facts['range'] ); ?></dd></div>
 						<?php } ?>
 						<?php if ( $facts['location'] ) { ?>
 							<div><dt>Meet at</dt><dd><?php echo esc_html( $facts['location'] ); ?></dd></div>

@@ -60,7 +60,7 @@ foreach ( $hikes as $product ) {
 									<span class="hikes-list__sr-date visually-hidden"><?php echo esc_html( $facts['date'] ); ?>. </span>
 									<span class="hikes-list__fulldate"><?php echo esc_html( wp_date( 'l jS F', $facts['ts'] ) ); ?></span>
 									<?php if ( $facts['time'] ) { ?>
-										<span class="hikes-list__time"><span class="hikes-list__label">Start time: </span><?php echo esc_html( $facts['time'] ); ?></span>
+										<span class="hikes-list__time"><span class="hikes-list__label"><?php echo $facts['end'] ? 'Time' : 'Start time'; ?>: </span><?php echo esc_html( $facts['range'] ); ?></span>
 									<?php } ?>
 									<?php if ( $product->get_price_html() ) { ?>
 										<span class="hikes-list__price"><span class="hikes-list__label">Fee: </span><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
